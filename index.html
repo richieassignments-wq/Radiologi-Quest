@@ -139,6 +139,14 @@ table.cheat{width:100%;border-collapse:collapse}.cheat th,.cheat td{border:1px s
  #print .pimgs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}#print figure{margin:0;text-align:center;break-inside:avoid}#print .pimgs img{max-height:230px;max-width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #print table{width:100%;border-collapse:collapse}#print th,#print td{border:1px solid #000;padding:5px 6px;text-align:left;vertical-align:top}#print td:nth-child(2){width:30%}#print td.w{width:55%;height:22px}#print tr{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){.ring{animation:none!important}.beat,.monster .face,.shake{animation:none!important}.bar i{transition:none}}
+/* kumpulan kasus */
+.kconf{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:0 10px;border:1px solid}
+.kconf.ok{color:var(--ok)}.kconf.mid{color:var(--warn)}.kconf.bad{color:var(--no)}.kconf.nil{color:var(--dim)}
+.warnline{color:var(--warn);font-size:14px}
+.why2{display:block;color:#555;margin:4px 0}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:10px}
+.ref .viewer{position:static;max-height:none;text-align:center}.ref .viewer figure{margin:0}.ref .shot img{max-height:230px}
+.ref .row button{padding:6px 11px;font-size:14px}
 </style>
 </head>
 <body>
@@ -263,7 +271,7 @@ function Player(root,level,opt){
   pi.style.width=p*100+'%';if(p>=1&&!done){done=true;nextB.classList.add('beat')}
   requestAnimationFrame(frame)}
  cv.onclick=e=>{const sc=scenes[i];if(!sc.tap)return;const r=cv.getBoundingClientRect();sc.tap((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H,S);S.changed=t};
- const key=e=>{if(!cv.isConnected){document.removeEventListener('keydown',key);return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft')go(i-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playB.click()}else if(e.key==='r')go(i)};
+ const key=e=>{if(!cv.isConnected){document.removeEventListener('keydown',key);return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft')go(i-1);else if(e.key===' '&&!/BUTTON|SUMMARY/.test(e.target.tagName)){e.preventDefault();playB.click()}else if(e.key==='r')go(i)};
  document.addEventListener('keydown',key);
  go(opt.at||0);requestAnimationFrame(frame);
  return{go}}
@@ -1356,13 +1364,405 @@ const rich=a=>esc(a).replace(/\{([^}]+)\}/g,'<b>$1</b>');
 const hasKw=(text,k)=>{const t=' '+text.toLowerCase();return[k,...(SYN[k.toLowerCase()]||[])].some(v=>new RegExp('(^|[^a-z-])'+v.toLowerCase().replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).test(t))};
 const rowsOf=f=>BF[f].rows.filter(r=>!r.h);
 const DISC='Kunci jawaban ini contoh bacaan gw dari foto + materi slide, bukan kunci resmi. Differential diagnosis dan referral sebagian besar dari pengetahuan umum radiologi, bukan dari slide. Cocokkan ke dosen.';
+
+const {KASUS,KCONF,KWARN}=(()=>{
+const RINGS={"c01":[[0,0.474,0.569,0.032,0.069],[0,0.444,0.512,0.036,0.041]],"c02":[[0,0.216,0.559,0.021,0.067],[0,0.809,0.616,0.026,0.05]],"c03":[[0,0.524,0.472,0.026,0.069]],"c05":[[0,0.533,0.526,0.022,0.095]],"c06":[[0,0.528,0.457,0.044,0.078]],"c07":[[0,0.564,0.518,0.042,0.096]],"c08":[[0,0.539,0.483,0.028,0.084]],"c09":[[0,0.486,0.495,0.031,0.093]],"c10":[[0,0.561,0.519,0.033,0.1]],"c11":[[0,0.464,0.485,0.031,0.134]],"c12":[[0,0.511,0.497,0.022,0.099]],"c13":[[0,0.469,0.395,0.014,0.069],[0,0.556,0.395,0.017,0.069]],"c14":[[0,0.456,0.501,0.017,0.086]],"c15":[[0,0.528,0.567,0.022,0.069]],"c16":[[0,0.548,0.491,0.021,0.029]],"c17":[[0,0.553,0.464,0.019,0.043]],"f01":[[0,0.495,0.761,0.495,0.028],[0,0.778,0.844,0.057,0.078]],"f02":[[0,0.608,0.333,0.069,0.086]],"f03":[[0,0.494,0.811,0.031,0.133],[0,0.559,0.35,0.041,0.283]],"f04":[[0,0.636,0.509,0.053,0.032]],"f05":[[0,0.519,0.125,0.081,0.069],[0,0.394,0.467,0.05,0.056]],"f06":[[0,0.652,0.85,0.028,0.072]],"f07":[[0,0.837,0.608,0.051,0.042],[0,0.494,0.722,0.025,0.1]],"f08":[[0,0.299,0.5,0.08,0.067]],"f09":[[0,0.767,0.604,0.061,0.184]],"f10":[[0,0.797,0.205,0.053,0.047]],"f11":[[0,0.558,0.631,0.047,0.159],[0,0.197,0.531,0.031,0.094]],"f12":[[0,0.453,0.734,0.047,0.151]],"f13":[[0,0.685,0.806,0.065,0.062]],"f14":[[0,0.308,0.725,0.058,0.076]],"s03":[[0,0.489,0.074,0.278,0.056]],"s04":[[0,0.335,0.253,0.262,0.136]],"s05":[[0,0.735,0.8,0.24,0.189],[0,0.826,0.269,0.062,0.075]],"s07":[[0,0.235,0.516,0.041,0.064],[0,0.802,0.516,0.041,0.064]],"s09":[[0,0.307,0.458,0.049,0.127],[0,0.144,0.628,0.05,0.128]],"s10":[[0,0.521,0.125,0.288,0.097]],"s11":[[0,0.171,0.228,0.057,0.05],[0,0.705,0.228,0.046,0.039],[0,0.293,0.569,0.037,0.042]],"s12":[[0,0.183,0.74,0.083,0.143]],"s20":[[0,0.528,0.079,0.317,0.062]],"s21":[[0,0.5,0.118,0.244,0.068],[0,0.064,0.6,0.047,0.214]],"s22":[[0,0.283,0.876,0.106,0.092]],"s23":[[0,0.206,0.815,0.139,0.119]],"s24":[[0,0.673,0.591,0.036,0.084]],"s27":[[0,0.247,0.69,0.053,0.094],[0,0.642,0.773,0.036,0.077]]};
+const MORE={"s04":["loc","int","les"],"s20":["loc","int","les"],"s21":["loc","int","les"],"s11":["loc","les","cort"],"s10":["loc","les"],"s22":["cort","inf"],"s12":["cort","inf"],"s09":["trab"],"s23":["trab"],"s27":["dent","eff"],"s07":["dent","oth1"],"s24":["dent","oth1"],"s03":["cort"],"s05":["eff"]};
+/* ============ KUMPULAN KASUS (foto kasus IKGK 6) ============ */
+/* Semua bacaan di blok ini dibuat AI (Claude) dari fotonya, BELUM diverifikasi dosen.
+   conf: y = cukup yakin, s = sedang, r = ragu, n = tanpa tanda khas */
+const KCONF={y:['Cukup yakin','ok'],s:['Sedang','mid'],r:['Ragu','bad'],n:['Tanpa tanda khas','nil']};
+const KWARN='Bacaan ini dibuat AI (Claude) dari fotonya saja dan belum diverifikasi dosen. Jangan dianggap kunci resmi.';
+/* penjelasan standar per baris */
+const KX={
+ B:{proj:'Sebut jenis foto dan regio sebelum menyebut kelainan.',region:'Rahang, regio, sisi, nomor gigi (FDI).',rad:'Gelap = radiolusen, putih = radiopak.',loc:'Sebut titik awal, arah, dan titik akhir.',shape:'Bentuk dulu, lalu ukuran dengan patokan lebar gigi.',border:'Tegas atau tidak, ada garis putih (korteks) atau tidak.',int:'Isi di dalam kelainan.',eff:'Cek gigi, tulang, sinus, dan korteks di sekitarnya.',rdx:'Nama kelainan + sisi + regio.',dd:'Hal lain yang gambarannya bisa mirip.',ref:'Rujukan + pemeriksaan lanjutan.'},
+ A:{gv:'Jenis foto + fase geligi + kesan umum.',sym:'Bandingkan kiri dan kanan.',trab:'Pola trabekula rahang.',dens:'Densitas dibanding yang diharapkan normal.',soft:'Tetap diisi walau tidak jelas.',cort:'Sebut regio korteksnya.',oth1:'Temuan lain di seluruh foto.',sv:'Rangkum kelainan utama.',dent:'Fase geligi, gigi hilang, restorasi, erupsi.',supp:'Rangkuman jaringan penyangga.',lam:'Utuh, menipis, hilang, atau menebal.',pdl:'Normal, melebar, atau sulit dinilai.',alv:'Tinggi dan densitas tulang alveolar.',les:'Ada lesi setempat atau perubahan difus?',loc:'Rahang, regio, sisi, perluasan.',rad:'Radiolusen, radiopak, atau campuran.',size:'Patokan lebar gigi, atau generalized.',shape:'Bulat, oval, tidak beraturan, difus.',margin:'Tegas atau tidak.',int:'Struktur di dalamnya.',eff:'Akibat ke gigi, lamina dura, korteks, sinus.',tmj:'Kalau tidak tampak, tulis tidak bisa dinilai.',inf:'Korteks batas bawah mandibula.',oth2:'Temuan tambahan atau korelasi klinis.',concl:'2–3 temuan kunci, lalu "suggestive of".',dd:'Kemungkinan lain yang mirip.',ref:'Rujuk ke siapa + pemeriksaan penunjang.'}};
+const kFill=(f,vals)=>{const a={};rowsOf(f).forEach(([k])=>{const v=vals[k];if(v==null)throw new Error('baris kosong '+k);a[k]=Array.isArray(v)?v:[v,KX[f][k]]});return a};
+const KASUS=[];
+function kasus(o){
+ o.id='K'+o.key.toUpperCase();o.img=[['ks_'+o.key]];o.k=true;IMG['ks_'+o.key]='kasus/'+o.key+'.jpg';
+ o.src='Foto dari folder kasus IKGK 6';
+ o.note=KWARN+(o.extra?' '+o.extra:'');
+ o.t=o.file+' · '+o.proj;
+ o.p=o.p||{};o.m={};const r=RINGS[o.key];
+ if(r){const keys=o.f==='B'?['region','rdx','eff']:['region','sv','concl',...(MORE[o.key]||[])];keys.forEach(x=>o.m[x]=r)}
+ if(o.key==='s05')o.m.oth1=[r[1]];
+ KASUS.push(o)}
+
+/* ---------- CELAH (borang B) ---------- */
+const KPROJ=['panoramic','periapical','maxillary anterior occlusal','posteroanterior (PA) mandible','occipitomental (Waters)','submentovertex','oblique lateral mandible'];
+const KRDX=['Unilateral alveolar cleft','Bilateral alveolar cleft','Horizontal root fracture','Alveolar fracture','Tooth luxation','Symphyseal fracture','Mandibular parasymphysis fracture','Mandibular body fracture','Mandibular angle fracture','Condylar fracture','Zygomatic arch fracture','Midface (zygomaticomaxillary) fracture'];
+const CL={rad:'{Radiolucent}.',border:'{Well-defined}, {non-corticated}.',int:'{Homogeneous} radiolucency; no septa or calcification.',dd:'Radicular / lateral periodontal {cyst}; post-surgical or {traumatic} bone defect.',ref:'Refer to {oral surgeon} / cleft team for alveolar {bone graft} planning; maxillary occlusal and {CBCT} for 3D assessment; orthodontic evaluation.'};
+const SIDE={L:{en:'left',teeth:'21 and 23',reg:'22'},R:{en:'right',teeth:'11 and 13',reg:'12'}};
+const STDK='Orientasi: kiri gambar = kanan pasien.';
+const NOMARK='Penanda R/L tidak terlihat; sisi dibaca dengan asumsi orientasi standar.';
+function celah(key,no,conf,side,o){
+ const s=SIDE[side];
+ kasus({key,f:'B',tag:'cleft',file:'CLEFT '+no,proj:'Panoramik',conf,extra:o.extra||STDK,
+  dx:'Celah alveolar satu sisi, '+(side==='L'?'kiri':'kanan'),
+  look:o.look,
+  p:conf==='r'?{proj:'panoramic'}:{proj:'panoramic',rad:'radiolucent',shape:['irregular','elongated band'],border:'well-defined',int:'homogeneous',rdx:'Unilateral alveolar cleft'},
+  o:{proj:KPROJ.slice(0,4),rdx:['Unilateral alveolar cleft','Bilateral alveolar cleft','Alveolar fracture','Radicular cyst']},
+  a:kFill('B',{...CL,
+   proj:'{Panoramic} radiograph'+(o.phase?', '+o.phase:'')+'.',
+   region:['{Anterior maxilla}, {'+s.en+'} side, lateral incisor region ({'+s.reg+'}), between teeth '+s.teeth+'.','Di panoramik, '+(side==='L'?'kiri pasien ada di kanan gambar.':'kanan pasien ada di kiri gambar.')],
+   loc:o.loc||'From the {alveolar crest} in region '+s.reg+', extending superiorly toward the nasal floor.',
+   shape:o.shape||'{Irregular}, vertically oriented defect, about one to two incisor widths.',
+   eff:o.eff,
+   rdx:'{Unilateral} alveolar {cleft} (with possible palatal involvement), '+s.en+' side, region '+s.reg+'.',
+   ...(o.rows||{})})})}
+
+celah('c01',1,'y','L',{phase:'mixed dentition, earring artifacts present',look:'defek di RA kiri dengan gigi belum erupsi yang posisinya miring',
+ eff:'Alveolar bone {discontinuity}; an obliquely positioned {unerupted} tooth next to the defect; lateral incisor 22 not identified; adjacent teeth tilted.',
+ extra:STDK+' Huruf nama di film asli ditutup.'});
+kasus({key:'c02',f:'B',tag:'cleft',file:'CLEFT 2 (= CLEFT 4)',proj:'Panoramik',conf:'r',
+ info:'Header identitas pasien di film asli dipotong. Defek celahnya sendiri tidak terlihat jelas.',
+ dx:'Pasca perawatan (ortodonti + sekrup di kedua ramus); sisa defek celah tidak jelas',
+ look:'film pasca operasi: ortodonti cekat dan 3 sekrup di tiap sisi',
+ p:{proj:'panoramic'},o:{proj:KPROJ.slice(0,4)},
+ a:kFill('B',{
+  proj:'{Panoramic} radiograph with fixed orthodontic appliances on both arches.',
+  region:'Maxilla and mandible; surgical hardware near both mandibular {angle}/ramus regions.',
+  rad:['{Radiopaque} hardware (brackets, bands, screws); no definite alveolar radiolucency.','Yang paling jelas justru logamnya.'],
+  loc:'Three small {screws} on each side, posterior to the mandibular second/third molars.',
+  shape:'Small cylindrical {screw} shadows; no measurable lesion.',
+  border:'Metal objects are {well-defined}.',
+  int:'{Not applicable} (no definite lesion).',
+  eff:'Screw {fixation} suggests previous jaw surgery; a residual alveolar defect cannot be confirmed on this view.',
+  rdx:'Post-surgical status (likely {orthognathic surgery} fixation) with orthodontic appliance; residual cleft {not clearly} visible.',
+  dd:'Fixation after {trauma} surgery; fixation after orthognathic surgery for other reasons.',
+  ref:'Confirm surgical history; maxillary occlusal and {CBCT} to check the alveolar bone; follow-up with {oral surgeon} and orthodontist.'})});
+celah('c03',3,'y','L',{phase:'permanent dentition',look:'celah RA kiri, kaninus miring ke arah defek',
+ eff:'Lateral incisor 22 {missing}; adjacent canine {tilted}; also retained roots in the lower right molar region and large {caries} on the lower left first molar.'});
+celah('c05',5,'s','L',{phase:'permanent dentition',look:'insisif lateral kiri tidak ada, celah tulang sempit',
+ loc:'Between the {alveolar crest} of 21 and the tooth distal to it, extending upward.',
+ shape:'Narrow {irregular} vertical defect, about one incisor width.',
+ eff:'Normal 22 {missing} (a small tooth-like structure in the gap); root canal treatment on a lower right premolar and tooth 36; tooth 38 {impacted}.'});
+celah('c06',6,'y','L',{phase:'permanent dentition',look:'defek lebar sampai dekat dasar hidung, septum nasi deviasi',
+ shape:'Wide {irregular} defect, about two incisor widths.',
+ eff:'Teeth beside the defect {tilted}; nasal {septum} deviated; a horizontal tooth-like structure above the left premolars; 38 and 48 horizontally {impacted}.'});
+celah('c07',7,'y','L',{phase:'mixed dentition (child), earring artifacts',look:'anak, gigi di sekitar celah angulasinya ekstrem',
+ eff:'Teeth adjacent to the defect severely {angulated} toward it; alveolar {discontinuity}; many developing permanent tooth germs.'});
+celah('c08',8,'y','L',{phase:'permanent dentition',look:'celah RA kiri dengan kaninus miring',
+ eff:'Lateral incisor 22 {missing}; canine {tilted} at the defect margin; third molars still unerupted.'});
+celah('c09',9,'y','R',{phase:'mixed dentition (child)',look:'defek RA kanan besar sampai dasar hidung',extra:NOMARK,
+ shape:'Large {irregular} defect reaching the nasal floor.',
+ loc:'From the {alveolar crest} up to the {nasal floor}.',
+ eff:'Lateral incisor 12 {missing}; nasal {septum} deviated; adjacent teeth tilted.'});
+celah('c10',10,'y','L',{phase:'mixed dentition (child)',look:'celah lebar RA kiri pada anak',extra:NOMARK,
+ shape:'Wide {irregular} gap in the alveolus.',
+ eff:'Alveolar {discontinuity}; tooth next to the defect {tilted}; many developing tooth germs to monitor.'});
+celah('c11',11,'y','R',{phase:'mixed dentition (child)',look:'defek besar RA kanan pada anak',
+ shape:'Large {irregular} defect.',
+ eff:'Alveolar {discontinuity}; teeth around the defect displaced/{tilted}; developing tooth germs near the margin.'});
+celah('c12',12,'s','L',{phase:'mixed dentition with upper fixed orthodontic appliance',look:'ortodonti RA pada pasien celah',
+ eff:'Orthodontic appliance in place; alveolar {discontinuity} on the left. The right side also looks suspicious and needs {confirmation}.',
+ rows:{dd:'{Bilateral} cleft (right side doubtful); post-surgical or traumatic defect.'}});
+kasus({key:'c13',f:'B',tag:'cleft',file:'CLEFT 13',proj:'Panoramik',conf:'y',extra:STDK,
+ dx:'Celah alveolar dua sisi',look:'celah bilateral: premaksila berisi dua insisif sentral terpisah',
+ p:{proj:'panoramic',rad:'radiolucent',shape:'elongated band',border:'well-defined',int:'homogeneous',rdx:'Bilateral alveolar cleft'},
+ o:{proj:KPROJ.slice(0,4),rdx:['Unilateral alveolar cleft','Bilateral alveolar cleft','Alveolar fracture','Radicular cyst']},
+ a:kFill('B',{...CL,proj:'{Panoramic} radiograph, permanent dentition.',
+  region:'{Anterior maxilla}, {bilateral}, lateral incisor regions (12 and 22).',
+  loc:'Two defects flanking the {premaxilla}, from the alveolar crest upward.',
+  shape:'Two {elongated} vertical bands, each about one incisor width.',
+  eff:'{Premaxilla} with both central incisors isolated; small conical teeth above each defect; tooth 48 horizontally {impacted}.',
+  rdx:'{Bilateral} alveolar {cleft} (with possible palatal involvement), regions 12 and 22.',
+  dd:'Post-surgical or {traumatic} bone defect (a symmetric pattern favours cleft).'})});
+celah('c14',14,'y','R',{phase:'permanent dentition with several restorations',look:'celah RA kanan pada dewasa',extra:NOMARK,
+ eff:'Canine {tilted} at the defect margin; lateral incisor {missing}; crown of tooth 36 destroyed; 38 and 48 mesioangular.'});
+celah('c15',15,'s','L',{phase:'permanent dentition',look:'celah kiri dengan gigi kecil/miring dan septum deviasi',
+ shape:'Narrow {irregular} defect.',
+ eff:'A {tilted} peg-shaped tooth at the defect; nasal {septum} deviated; large crown caries and a possible furcation radiolucency on 46.'});
+celah('c16',16,'s','L',{phase:'fixed orthodontic appliances on both arches',look:'lusensi bulat di samping 21, 22 tidak ada',
+ shape:'Small rounded to {irregular} radiolucency.',
+ loc:'Between tooth 21 and the tooth distal to it, above the {alveolar crest}.',
+ eff:'Lateral incisor 22 {missing}; adjacent teeth being aligned orthodontically.'});
+celah('c17',17,'s','L',{phase:'permanent dentition',look:'gigi malformasi di daerah defek RA kiri',
+ shape:'{Irregular} defect around a malformed tooth.',
+ eff:'{Malformed} tooth at the defect; retained roots in the lower left molar region; destroyed crown of a lower right molar.'});
+
+/* ---------- FRAKTUR (borang B) ---------- */
+const FR={rad:'{Radiolucent} line.',border:'{Well-defined}, sharp, {non-corticated}.',int:'{Homogeneous} gap; no internal structure.',dd:'Superimposed anatomy or soft-tissue shadow; film {artifact}; pathological {fracture}.',ref:'Refer to {oral surgeon}; add a second projection at right angles and {CBCT}; check occlusion and tooth vitality.'};
+function patah(key,no,conf,proj,projEn,o){
+ const p={proj:o.pp};
+ if(conf!=='r'){p.rad='radiolucent';p.shape=o.ps||'linear';p.rdx=o.pr}
+ kasus({key,f:'B',tag:'fraktur',file:'FRAKTUR '+no,proj,conf,extra:o.extra||STDK,dx:o.dx,look:o.look,p,
+  o:{proj:KPROJ,rdx:KRDX},
+  a:kFill('B',{...FR,proj:projEn,region:o.region,loc:o.loc,shape:o.shape,eff:o.eff,rdx:o.rdx,...(o.rows||{})})})}
+
+patah('f01',1,'s','Periapikal','{Periapical} radiograph of the {mandibular} anterior teeth.',{pp:'periapical',pr:'Alveolar fracture',
+ dx:'Suspek fraktur alveolar anterior RB',look:'garis mendatar setinggi apeks + garis miring dekat kaninus',
+ extra:'Sisi dibaca dengan asumsi orientasi standar.',
+ region:'{Anterior mandible}, periapical region of the incisors and canine.',
+ loc:'A {horizontal} line at apical level across the film, with an oblique extension below the canine.',
+ shape:'{Linear}, thin.',eff:'{Alveolar} segment appears separated at apical level; possible proximal {caries} on one incisor.',
+ rdx:'Suspected {alveolar} {fracture} of the anterior mandible.',
+ rows:{dd:'{Superimposition} (mental ridge or other anatomy); film {artifact}; nutrient canal.'}});
+patah('f02',2,'y','Periapikal','{Periapical} radiograph of the {maxillary} anterior teeth.',{pp:'periapical',pr:'Tooth luxation',ps:'irregular',
+ dx:'Luksasi gigi 21 dan 22 (lateral/ekstrusif)',look:'soket apikal kosong/PDL melebar di 21 dan 22',
+ region:'{Anterior maxilla}, teeth {21} and {22}.',
+ loc:'Radiolucent space around the {apex} of 21 and 22.',
+ shape:'{Irregular} apical radiolucent space.',
+ eff:'Teeth {displaced} from their sockets with widened PDL space; metal {crown} on 11.',
+ rdx:'Lateral / extrusive {luxation} of teeth 21 and 22.',
+ rows:{rad:'{Radiolucent} area.',int:'Empty {socket} space; no calcification.',border:'Fairly {well-defined} socket outline.',dd:'Periapical {pathosis}; root {fracture}; intrusive/extrusive injury of a different type.',ref:'Urgent dental / {oral surgeon} care: reposition and {splinting}; vitality test and radiographic {follow-up}.'}});
+patah('f03',3,'y','Periapikal','{Periapical} radiograph of the {mandibular} incisors (arrows present).',{pp:'periapical',pr:'Symphyseal fracture',
+ dx:'Fraktur simfisis',look:'garis vertikal di garis tengah + jarak antar insisif melebar',
+ region:'{Mandibular} {symphysis}, midline between the central incisors.',
+ loc:'From the {alveolar crest} between the central incisors downward past the apices (arrows).',
+ shape:'{Linear}, vertical.',eff:'Central incisors {separated}; interradicular bone interrupted.',
+ rdx:'{Fracture} of the mandibular {symphysis}.',
+ rows:{dd:'Midline {cleft}; nutrient canal; film artifact.',ref:'Refer to {oral surgeon}; add {occlusal} and panoramic views; check the {condyle} on both sides.'}});
+patah('f04',4,'r','Periapikal','{Periapical} radiograph of the mandibular molars.',{pp:'periapical',
+ dx:'Suspek fraktur akar horizontal (ragu)',look:'garis halus melintang di akar molar',
+ extra:'Lubang di kiri atas adalah artefak film. Sisi dibaca dengan asumsi orientasi standar.',
+ region:'{Mandibular} molar region, root of the more distal visible molar.',
+ loc:'Across a root at about the {middle third}.',shape:'Very faint short {horizontal} line.',
+ eff:'No clear {displacement}; surrounding bone appears intact.',
+ rdx:'Suspected {horizontal} root {fracture} (not certain).',
+ rows:{border:'{Poorly seen} line.',dd:'{Superimposition} of trabeculae; film {artifact}; accessory canal.',ref:'Repeat {periapical} at a different vertical angle or CBCT; vitality test; {follow-up}.'}});
+patah('f05',5,'r','Periapikal','{Periapical} radiograph of the mandibular molars.',{pp:'periapical',
+ dx:'Suspek fraktur mahkota pada molar bertambalan besar (ragu)',look:'tambalan besar dua bagian + lusensi furkasi',
+ region:'{Mandibular} molar with a large restoration.',
+ loc:'{Crown}, over one part of the restoration; also a radiolucency at the {furcation}.',
+ shape:'{Irregular} less-dense area of the cusp.',eff:'Cusp outline looks separated; {furcation} bone loss.',
+ rdx:'Suspected {crown} {fracture} (not certain), with furcation involvement.',
+ rows:{rad:'{Radiolucent} area; restoration is radiopaque.',border:'{Ill-defined}.',int:'Large {amalgam}-like restoration in two parts.',dd:'Recurrent {caries}; radiolucent liner or composite; periodontal / endodontic lesion.',ref:'Clinical crack test, vitality test, second periapical angle; refer to {endodontist} if needed.'}});
+patah('f06',6,'y','Oblique lateral','{Oblique lateral} radiograph of the {left} mandible (L marker).',{pp:'oblique lateral mandible',pr:'Mandibular body fracture',
+ dx:'Fraktur korpus mandibula kiri',look:'garis vertikal di korpus sampai tepi bawah (ada panah)',extra:'Penanda L ada di film. Gigi campuran.',
+ region:'{Left} mandibular {body}, premolar region.',
+ loc:'From the alveolar region down to the {inferior border} (arrow).',shape:'{Linear}, nearly vertical.',
+ eff:'Inferior cortex interrupted with a small {step}.',rdx:'{Fracture} of the {left} mandibular {body}.'});
+patah('f07',7,'s','PA mandibula','{Posteroanterior} (PA) radiograph of the mandible.',{pp:'posteroanterior (PA) mandible',pr:['Mandibular angle fracture','Mandibular parasymphysis fracture'],
+ dx:'Fraktur angulus kiri + parasimfisis kanan',look:'step di angulus kiri dan garis vertikal dekat garis tengah',
+ extra:'Garis hitam tipis tidak teratur adalah goresan film.',
+ region:'{Left} mandibular {angle} and right {parasymphysis}.',
+ loc:'Through the {left angle} cortex; a second vertical line just right of the midline.',shape:'{Linear}.',
+ eff:'{Step} deformity at the left angle.',rdx:'{Fracture} of the left mandibular {angle} with a right {parasymphysis} fracture.',
+ rows:{dd:'{Superimposition} of the cervical spine (midline line); film scratch; pathological fracture.',ref:'Refer to {oral surgeon}; add {panoramic} and {CBCT}/CT; check occlusion.'}});
+patah('f08',8,'r','Waters','{Occipitomental} (Waters) radiograph.',{pp:'occipitomental (Waters)',
+ dx:'Suspek cedera midface kanan / hemosinus (ragu)',look:'latihan menelusuri garis Campbell; sinus maksila kanan sedikit lebih keruh',
+ extra:'Cengkeram gigi tiruan dan anting tampak sebagai benda logam.',
+ region:'{Right} {midface}: maxillary sinus region.',loc:'Right maxillary {sinus}.',shape:'{Diffuse} haziness; no definite fracture line.',
+ eff:'Possible fluid or soft-tissue density in the sinus; trace {Campbell} lines on both sides.',
+ rdx:'Suspected right midface (zygomaticomaxillary) injury / {hemosinus} (not certain).',
+ rows:{rad:'Relatively more {radiopaque} sinus.',border:'{Ill-defined}.',int:'{Homogeneous} haziness.',dd:'{Sinusitis}; positioning / rotation; soft-tissue swelling.',ref:'Refer to {oral surgeon}; {CT} or CBCT of the midface.'}});
+patah('f09',9,'y','Submentovertex','{Submentovertex} radiograph (L marker).',{pp:'submentovertex',pr:'Zygomatic arch fracture',
+ dx:'Fraktur arkus zigomatikus kiri, beberapa segmen, terdorong ke dalam',look:'arkus kiri patah-patah dan melesak, bandingkan dengan kanan',
+ extra:'Penanda L ada di film.',
+ region:'{Left} {zygomatic arch}.',loc:'Several break points along the {left} {arch}.',shape:'{Linear} breaks giving several segments.',
+ eff:'Segments {displaced} medially ({depressed}) compared with the intact right arch; metal hardware or appliance on the right side.',
+ rdx:'Comminuted / multiple-segment {fracture} of the {left} {zygomatic arch}.',
+ rows:{ref:'Refer to {oral surgeon}; {CT}; check mouth opening (coronoid obstruction).'}});
+patah('f10',10,'r','PA mandibula','{Posteroanterior} (PA) radiograph of the mandible (R marker).',{pp:'posteroanterior (PA) mandible',
+ dx:'Suspek fraktur kondilus kiri (ragu)',look:'kondilus kiri tidak simetris; bedakan dari prosesus mastoid',
+ extra:'Garis hitam adalah goresan film.',
+ region:'{Left} {condyle} / subcondylar region.',loc:'Upper end of the {left} {ramus}.',shape:'{Asymmetric} outline; a pointed opacity lies lateral to the neck.',
+ eff:'Left side looks different from the right; the pointed shadow may be a displaced fragment or the {mastoid} process.',
+ rdx:'Suspected left {condylar} {fracture} (not certain).',
+ rows:{rad:'No definite radiolucent {line}.',border:'{Ill-defined}.',int:'{Not assessable}.',dd:'Normal {mastoid} process superimposition; head rotation.',ref:'{Reverse Towne} view and/or {CT}; clinical TMJ examination; refer to {oral surgeon}.'}});
+patah('f11',11,'y','Panoramik','{Panoramic} radiograph (blurred image).',{pp:'panoramic',pr:['Mandibular parasymphysis fracture','Mandibular angle fracture'],
+ dx:'Fraktur parasimfisis kiri, kemungkinan juga angulus kanan',look:'garis miring panjang di parasimfisis kiri; cek juga angulus kanan',
+ region:'{Left} mandibular {parasymphysis}; possibly the right {angle}.',
+ loc:'From the lower incisor region {obliquely} down to the {inferior border} on the left; a second line near the right angle.',
+ shape:'{Linear}, oblique.',eff:'Bone continuity {interrupted}; check for step and occlusal change.',
+ rdx:'{Fracture} of the left {parasymphysis}, with a suspected right {angle} fracture.'});
+patah('f12',12,'y','Panoramik','{Panoramic} radiograph (L marker).',{pp:'panoramic',pr:'Mandibular parasymphysis fracture',
+ dx:'Fraktur parasimfisis kanan',look:'pita radiolusen miring di parasimfisis kanan sampai tepi bawah',
+ region:'{Right} mandibular {parasymphysis}.',loc:'From the alveolar crest near the lower right canine obliquely to the {inferior border}.',
+ shape:'{Linear}, oblique band.',eff:'Teeth separated at the line; inferior border {interrupted}; missing upper anterior teeth; root canal treated lower incisor.',
+ rdx:'{Fracture} of the {right} mandibular {parasymphysis}.'});
+patah('f13',13,'s','Panoramik','{Panoramic} radiograph (L marker), lower fixed retainer.',{pp:'panoramic',pr:'Mandibular body fracture',
+ dx:'Suspek fraktur linear korpus kiri tanpa pergeseran',look:'garis sangat halus dari premolar kiri ke tepi bawah (gampang kelewat, perbesar)',
+ extra:STDK+' File 15 sama persis dengan 13.',
+ region:'{Left} mandibular {body}.',loc:'From the lower left premolar region obliquely backward to the {inferior border}.',
+ shape:'Thin {linear} line.',eff:'Minimal or no {displacement}; small radiopaque specks near the start of the line; many restorations.',
+ rdx:'Suspected non-displaced linear {fracture} of the {left} mandibular {body}.',
+ rows:{border:'{Faint} but continuous line.',dd:'Mandibular canal or {nutrient canal}; film artifact / scratch; soft-tissue or airway shadow.',ref:'Confirm with a second projection ({PA mandible}/oblique lateral) or {CBCT}; refer to {oral surgeon}.'}});
+patah('f14',14,'y','Panoramik','{Panoramic} radiograph (L marker).',{pp:'panoramic',pr:'Mandibular body fracture',
+ dx:'Fraktur korpus mandibula kanan dengan step',look:'garis miring di korpus kanan dan step di tepi bawah',
+ region:'{Right} mandibular {body}.',loc:'From the lower right premolar/molar region down and backward to the {inferior border}.',
+ shape:'{Linear}, oblique band.',eff:'{Step} at the inferior border; broken / carious premolars.',
+ rdx:'Displaced {fracture} of the {right} mandibular {body}.'});
+
+/* ---------- SISTEMIK (borang A) ---------- */
+const AOPT={concl:['Hyperparathyroidism','Hypoparathyroidism','Osteoporosis','Osteopetrosis','Thalassemia','Sickle cell anemia','Leukemia','Acromegaly','Rickets','No characteristic systemic feature']};
+const SKULL={sym:'{Cannot be assessed}; the two sides are superimposed.',trab:'Jaw trabeculae {cannot be assessed} on this view.',soft:'{Not clearly} assessable.',dent:'{Cannot be assessed} in detail.',supp:'{Cannot be assessed}.',lam:'{Cannot be assessed}.',pdl:'{Cannot be assessed}.',alv:'{Cannot be assessed}.',tmj:'{Not assessable} (superimposed).',inf:'{Cannot be assessed}.'};
+const PANO={sym:'Jaw outlines grossly {symmetric}.',soft:'{Not clearly} assessable.',tmj:'No obvious change; assessment {limited} on panoramic.',oth2:'No obvious pathological {fracture}.'};
+const NORM={...PANO,trab:'{Normal} trabecular pattern.',dens:'{Normal} density.',cort:'Jaw cortex of {normal} thickness and continuous.',supp:'Supporting structures within {normal} limits.',lam:'{Intact} where visible.',pdl:'{Normal} width where visible.',alv:'{No} generalized alveolar bone loss.',les:'{No} focal lesion.',loc:'{Not applicable}.',rad:'{Not applicable}.',size:'{Not applicable}.',shape:'{Not applicable}.',margin:'{Not applicable}.',int:'{Not applicable}.',eff:'{Not applicable}.',inf:'Inferior cortex {intact}.',concl:'{No characteristic} radiographic feature of systemic disease.',dd:'Normal variation; early systemic disease or {diabetes mellitus} cannot be excluded from a radiograph.',ref:'No referral from this film alone; correlate with history and {laboratory} data.'};
+function sistemik(key,no,conf,proj,dx,look,base,rows,o={}){
+ kasus({key,f:'A',tag:'sistemik',file:'SISTEMIK '+no,proj,conf,dx,look,info:o.extra||'',p:o.p||{},o:AOPT,a:kFill('A',{...base,...rows})})}
+
+const HOE=(extraRows)=>({
+ dens:'Skull vault: {widened} {diploic} space with altered density.',
+ cort:'Outer table of the {skull} thinned or not visible; inner table preserved.',
+ sv:'{Hair-on-end} pattern with widened {diploe} of the skull vault.',
+ les:'{Diffuse} change of the calvaria; no single focal lesion.',loc:'{Frontal} and {parietal} vault.',rad:'{Mixed}: radiopaque spicules in a widened radiolucent marrow space.',
+ size:'{Generalized} over the vault.',shape:'{Diffuse}; radiating spicules.',margin:'{Ill-defined}.',int:'Vertical trabecular {spicules} perpendicular to the inner table.',
+ eff:'{Widening} of the diploic space; {thinning} of the outer table.',
+ oth2:'Correlate with {jaundice} / pallor, facial form and family history.',
+ concl:'Hair-on-end skull with marrow expansion, suggestive of a chronic hemolytic {anemia} ({sickle cell} anemia or {thalassemia}).',
+ dd:'{Thalassemia}, {sickle cell} anemia, severe {iron deficiency} anemia.',
+ ref:'Refer to {hematologist}; complete {blood count} and Hb electrophoresis.',...extraRows});
+const HP={concl:['Sickle cell anemia','Thalassemia']};
+sistemik('s04',4,'y','Lateral skull','Hair-on-end: anemia hemolitik (sickle cell / thalassemia)','garis-garis tegak seperti rambut di atas tulang frontal-parietal',SKULL,HOE({
+ gv:'{Lateral skull} radiograph (R marker) with marked change of the frontal vault.',oth1:'Prominent {vascular} grooves; {frontal sinus} visible.'}),{p:HP,extra:'Slide hanya mengaitkan hair-on-end ke sickle cell; thalassemia juga bisa.'});
+sistemik('s20',20,'y','Lateral skull','Hair-on-end: anemia hemolitik (sickle cell / thalassemia)','hair-on-end di seluruh vault pada anak (ditunjuk panah)',SKULL,HOE({
+ gv:'{Lateral skull} radiograph of a child with radiating striations of the vault (arrows).',oth1:'Large cranial {vault}.',loc:'{Frontal} to {parietal} vault (arrows).'}),{p:HP});
+sistemik('s21',21,'y','Lateral skull','Hair-on-end: anemia hemolitik (sickle cell / thalassemia)','diploe sangat lebar dengan spikula tegak lurus',SKULL,HOE({
+ gv:'{Lateral skull} radiograph (LT marker) with a grossly thickened, striated vault.',oth1:'{Occipital} base relatively less affected.'}),{p:HP});
+sistemik('s05',5,'y','Lateral skull','Akromegali','mandibula sangat maju, sinus frontal besar, tonjolan supraorbita',SKULL,{
+ gv:'{Lateral skull} radiograph of an adult with a markedly {prognathic} mandible.',
+ trab:'{Not clearly} assessable.',dens:'No obvious generalized density {change}.',
+ cort:'Skull vault and supraorbital ridge appear {thick} / prominent.',
+ oth1:'Enlarged {frontal sinus}; round white spots over the vault are most likely {artifacts}; sella turcica {not clearly} assessable.',
+ sv:'{Enlargement} of the mandible with class III relationship.',
+ dent:'Several {missing} teeth; abnormal incisor relationship.',
+ les:'No focal jaw lesion; change is {generalized} enlargement.',loc:'{Mandible} (ramus and body) and frontal bone.',rad:'No focal {radiolucency}.',size:'{Enlarged} mandible.',shape:'{Elongated} mandible.',margin:'Cortex {continuous}.',int:'{Not applicable}.',
+ eff:'Mandible projects anteriorly; {malocclusion}.',inf:'Inferior cortex {continuous}.',
+ oth2:'Correlate with enlarged {hands}, feet, lips and tongue.',
+ concl:'Elongated prognathic mandible and enlarged frontal sinus, suggestive of {acromegaly}.',
+ dd:'Skeletal class III {prognathism}; {gigantism}; Paget disease.',
+ ref:'Refer to {endocrinologist}; GH / IGF-1 test; imaging of the {pituitary}.'},{p:{concl:'Acromegaly'}});
+sistemik('s11',11,'y','Lateral skull','Lesi punched-out multipel: (plasma cell) leukemia; DD multiple myeloma','bercak lusen bulat berbatas jelas di tengkorak (ditunjuk panah)',SKULL,{
+ gv:'{Lateral skull} radiograph with multiple small round radiolucencies (arrows).',
+ dens:'{Multifocal} {decreased} density of the vault.',cort:'Multiple {punched-out} defects in the skull vault.',oth1:'{Arrows} mark representative lesions.',
+ sv:'Multiple {punched-out} radiolucencies.',les:'{Multiple} focal lesions.',loc:'{Skull} vault, mainly parietal and occipital.',rad:'{Radiolucent}.',size:'Small, a few millimetres to about one tooth width, {multiple}.',shape:'{Round}.',margin:'{Well-defined}, non-corticated.',int:'{Homogeneous}.',eff:'Bone {destruction} without sclerotic reaction.',
+ oth2:'Correlate with bone {pain}, anemia, gingival bleeding.',
+ concl:'Multiple punched-out skull lesions, suggestive of (plasma cell) {leukemia} as used in the lecture material.',
+ dd:'Multiple {myeloma} (the classic textbook cause), {metastasis}, {Langerhans cell} histiocytosis.',
+ ref:'Urgent referral to {hematologist}; complete {blood count}, serum protein electrophoresis.'},{p:{concl:'Leukemia'},extra:'Di textbook umum, punched-out klasik = multiple myeloma.'});
+sistemik('s10',10,'s','PA skull','Lusen kecil menyebar di kalvaria (leukemia vs hiperparatiroid)','vault berbintik-bintik lusen kecil',SKULL,{
+ gv:'{PA skull} radiograph of a young patient with a mottled calvaria.',sym:'Changes {bilateral}.',
+ dens:'{Multifocal} {decreased} density of the vault.',cort:'Skull tables irregular with many small {lucencies}.',oth1:'Image labelled "a" (taken from a {publication}).',
+ sv:'Numerous small {radiolucencies} of the vault.',les:'{Multiple} small lucencies.',loc:'Calvaria, {both sides}.',rad:'{Radiolucent}.',size:'Very small, {multiple}.',shape:'Round to {irregular}.',margin:'{Ill-defined}.',int:'{Homogeneous}.',eff:'{Mottled} appearance; tables less distinct.',
+ oth2:'{Clinical} and {laboratory} correlation needed.',
+ concl:'Diffuse mottled calvaria; differential between {leukemia} and {hyperparathyroidism} (not decided from this film).',
+ dd:'{Leukemia}, {hyperparathyroidism} (salt-and-pepper), metastasis, Langerhans cell histiocytosis.',
+ ref:'Refer to {internist}/pediatrician; {blood count}, calcium, phosphate, PTH.'});
+sistemik('s14',14,'y','Panoramik','Hiperparatiroid (sama dengan foto slide SL 3 hlm. 14)','tulang granular, lamina dura hilang, korteks tipis',PANO,{
+ tmj:'{Not assessable} (condyles not included on this film).',gv:'{Panoramic} radiograph of an adult, permanent dentition, generalized change in bone quality.',sym:'Jaw outlines {symmetric}; dentition asymmetric.',
+ trab:'Fine {granular} (ground-glass) appearance.',dens:'Generalized {decreased} density.',cort:'Cortices {thin} and indistinct, including the inferior border.',oth1:'Maxillary {sinus} floor poorly defined; several {restorations}.',
+ sv:'Diffuse demineralization with {loss of lamina dura}.',dent:'Several {missing} teeth; tilted lower right molar; an {impacted} tooth in the lower left anterior region.',supp:'{Lamina dura} and alveolar bone altered throughout.',lam:'{Lost} / indistinct.',pdl:'{Indistinct}.',alv:'{Decreased} density.',
+ les:'No discrete brown tumor; change is {diffuse}.',loc:'{Generalized}, both jaws.',rad:'{Radiolucent}.',size:'{Generalized}.',shape:'{Diffuse}.',margin:'{Ill-defined}.',int:'{Granular}.',eff:'{Loss of lamina dura}, cortical {thinning}.',inf:'{Thin} and less distinct.',
+ concl:'Generalized demineralization, granular bone and loss of lamina dura, suggestive of {hyperparathyroidism}.',dd:'Renal {osteodystrophy}, {osteoporosis}, {osteomalacia}.',ref:'Refer to {internist/endocrinologist}; PTH, calcium, phosphate, {ALP}.'},{p:{concl:'Hyperparathyroidism',trab:'granular (ground glass)',dens:'generalized decreased'},extra:'Judul "Hyperparathyroidism" berasal dari slide; rincian barisnya bacaan AI.'});
+sistemik('s12',12,'s','Panoramik','Suspek thalassemia (ekspansi sumsum)','korteks sangat tipis, rongga sumsum lebar, trabekula kasar',PANO,{
+ gv:'{Panoramic} radiograph of a child with {mixed} dentition and a porous bone pattern.',trab:'{Coarse} trabeculae with {large marrow spaces}.',dens:'{Decreased} density.',cort:'Inferior cortex and angle very {thin}.',oth1:'Maxillary sinuses not clearly seen / {obscured}.',
+ sv:'{Marrow} expansion in both jaws.',dent:'{Mixed} dentition, crowding and many unerupted germs.',supp:'{Thin} follicle borders and lamina dura.',lam:'{Thin}.',pdl:'No marked {widening}.',alv:'{Porous}.',
+ les:'{Diffuse} change.',loc:'{Generalized}.',rad:'{Radiolucent}.',size:'{Generalized}.',shape:'{Diffuse}.',margin:'{Ill-defined}.',int:'{Coarse} septa.',eff:'{Thinning} of cortex; teeth displaced / crowded.',inf:'{Thin}.',
+ concl:'Marrow expansion, coarse trabeculae and thin cortex, suggestive of {thalassemia}.',dd:'{Sickle cell} anemia, other chronic anemia, {leukemia}.',ref:'Refer to {hematologist}/pediatrician; {blood count} and Hb analysis.'},{p:{trab:'coarse with large marrow spaces',cort:['thin','thin and porous'],concl:'Thalassemia'},extra:'Slide asal foto ini tanpa keterangan, jadi nama penyakitnya perkiraan.'});
+sistemik('s22',22,'s','Panoramik','Suspek osteoporosis','korteks bawah tipis, trabekula jarang, sebagian besar gigi hilang',PANO,{
+ gv:'{Panoramic} radiograph of an older adult, partially {edentulous}.',trab:'{Sparse} trabeculae with wide marrow spaces.',dens:'Generalized {decreased} density.',cort:'Inferior mandibular cortex {thin}.',oth1:'Maxilla {edentulous}; midline blur from cervical spine.',
+ sv:'Generalized {low bone density}.',dent:'Only lower anterior teeth, premolars and one tilted right molar {remain}.',supp:'Reduced {alveolar} ridge height.',lam:'{Thin} where visible.',pdl:'No marked {widening}.',alv:'{Resorbed} edentulous ridges.',
+ les:'No focal lesion; {diffuse}.',loc:'{Generalized}.',rad:'{Radiolucent}.',size:'{Generalized}.',shape:'{Diffuse}.',margin:'{Ill-defined}.',int:'{Sparse} trabecular lattice.',eff:'Cortical {thinning}.',inf:'{Thin}; check MCI (C1–C3).',
+ concl:'Thin cortex and sparse trabeculae, suggestive of {osteoporosis} (low bone density).',dd:'{Hyperparathyroidism}, age-related change, disuse atrophy.',ref:'Refer to {internist}; {bone mineral density} (DXA) test.'},{p:{dens:'generalized decreased',cort:['thin','thin and porous'],concl:'Osteoporosis'}});
+
+const LOW=(o)=>({...PANO,lam:'{Indistinct} in places.',pdl:'{Not clearly} assessable.',les:'No focal lesion; {diffuse} if present.',loc:'{Generalized}.',rad:'Relatively {radiolucent}.',size:'{Generalized}.',shape:'{Diffuse}.',margin:'{Ill-defined}.',...o});
+sistemik('s01',1,'r','Panoramik','Suspek densitas tulang turun (ragu)','tulang tampak granular, korteks bawah kurang tegas',LOW({}),{
+ gv:'{Panoramic} radiograph of an adult with many restorations.',trab:'Appears {granular} / indistinct (uncertain).',dens:'Possibly {decreased}.',cort:'Inferior cortex looks {porous} in places.',oth1:'{Root canal} treatment on an upper left molar; {missing} lower right teeth.',
+ sv:'Possible generalized {low density}.',dent:'{Missing} teeth, tilted lower right molar, multiple {restorations}.',supp:'{Lamina dura} not distinct everywhere.',alv:'Some {loss} in edentulous areas.',int:'{Granular}.',eff:'Possible cortical {thinning}.',inf:'Possibly {thin} / porous.',
+ concl:'Possible {reduced} bone density; not diagnostic on its own.',dd:'{Hyperparathyroidism}, {osteoporosis}, exposure/processing effect.',ref:'Correlate with history and {laboratory} data; refer to {internist} if indicated.'});
+sistemik('s02',2,'r','Panoramik','Tulang tampak lusen (ragu; bisa karena eksposur)','mandibula gelap dengan trabekula halus',LOW({tmj:'{Not assessable} (condyles not included on this film).'}),{
+ gv:'{Panoramic} radiograph of an adolescent/young adult with a lower splint.',trab:'{Fine}, faint trabeculae.',dens:'Appears {decreased}; may be a dark exposure.',cort:'Cortical outline {faint}.',oth1:'Lower anterior {splint}; small radiopacity near the lower left molar.',
+ sv:'Possible generalized {radiolucency} with spacing of lower left teeth.',dent:'{Tipped} and spaced lower left teeth; an {unerupted} upper left premolar.',supp:'Lamina dura {faint}.',alv:'{Spacing} in the lower left.',int:'{Fine} trabecular pattern.',eff:'Tooth {tipping} / spacing.',inf:'{Not clearly} assessable.',
+ concl:'No reliable diagnosis; possible low density, {exposure} effect must be excluded.',dd:'{Hyperparathyroidism}, {leukemia}, overexposed film.',ref:'Repeat or correlate clinically; {blood count} and calcium/PTH if indicated.'});
+sistemik('s03',3,'r','Lateral skull','Penebalan kalvaria (ragu)','tulang tengkorak menebal, tabula luar kabur',SKULL,{
+ gv:'{Lateral skull} radiograph with a {thickened} calvaria.',dens:'{Granular} density of the thickened vault.',cort:'Outer table {indistinct}; inner table visible.',oth1:'File 8 is a crop of the same film; the black dot is an {artifact}.',
+ sv:'{Thickened} diploic space without clear hair-on-end striations.',les:'{Diffuse} change.',loc:'{Skull} vault.',rad:'{Mixed} / granular.',size:'{Generalized}.',shape:'{Diffuse}.',margin:'{Ill-defined}.',int:'{Granular}.',eff:'{Widening} of the vault.',oth2:'{Clinical correlation} essential.',
+ concl:'Diffusely {thickened} granular calvaria; not specific.',dd:'Marrow hyperplasia in {anemia}, {hyperparathyroidism} / renal osteodystrophy, Paget disease.',ref:'Refer to {internist}; {blood count}, calcium, phosphate, ALP, PTH.'},{extra:'Paget disease tidak ada di materi SL 3.'});
+sistemik('s06',6,'n','Lateral skull','Tidak ada tanda khas yang jelas','tengkorak anak tanpa tanda khas',SKULL,{
+ gv:'{Lateral skull} radiograph of a child.',dens:'No definite density {abnormality}.',cort:'Thin but {continuous} skull tables.',oth1:'Fine striations at the back of the head are probably {hair} artifact; sella looks deep (uncertain).',
+ sv:'No definite {abnormality}.',les:'{No} focal lesion.',loc:'{Not applicable}.',rad:'{Not applicable}.',size:'{Not applicable}.',shape:'{Not applicable}.',margin:'{Not applicable}.',int:'{Not applicable}.',eff:'{Not applicable}.',oth2:'Compare with {age} norms.',
+ concl:'{No characteristic} radiographic feature identified.',dd:'Normal child skull; hair artifact mimicking {hair-on-end}.',ref:'{Clinical correlation} only.'});
+sistemik('s09',9,'r','Periapikal','Trabekula jarang / rongga sumsum besar (bisa variasi normal)','pola trabekula di antara akar molar',LOW({sym:'{Cannot be assessed}; one side only.',tmj:'{Not assessable}.',inf:'{Not visible}.',oth2:'Third molar {impacted}.'}),{
+ gv:'{Periapical} radiograph of the mandibular molars.',trab:'{Sparse}, coarse trabeculae with large marrow spaces.',dens:'Slightly {decreased} apically.',cort:'{Not visible}.',oth1:'{Impacted} third molar.',
+ sv:'Wide {marrow} spaces.',dent:'First and second molars intact; third molar {impacted}.',supp:'Lamina dura {present}.',lam:'{Intact}.',pdl:'{Normal}.',alv:'Open {trabecular} pattern.',int:'{Coarse} trabeculae.',eff:'{None} on the teeth.',
+ concl:'Prominent {marrow} spaces; not diagnostic.',dd:'Normal variation, {anemia} ({sickle cell} / {thalassemia}).',ref:'Correlate clinically; {blood count} if indicated.'});
+sistemik('s23',23,'r','Potongan panoramik kanan','Trabekula kasar (anemia vs variasi normal)','rongga sumsum lebar di ramus dan korpus',LOW({sym:'{Cannot be assessed}; one side only.',inf:'{Not clearly} assessable.',tmj:'{Not visible} on this crop.'}),{
+ gv:'Cropped {panoramic} view of the right side in a young patient.',trab:'{Coarse} trabeculae with large marrow spaces.',dens:'Mildly {decreased}.',cort:'{Not clearly} assessable.',oth1:'{Edentulous} gap in the lower arch.',
+ sv:'{Coarse} trabecular pattern.',dent:'Young dentition with an {unerupted} upper premolar.',supp:'Lamina dura {faint}.',alv:'{Open} trabeculation.',int:'{Coarse} trabeculae.',eff:'{No} clear effect on teeth.',
+ concl:'{Coarse} trabeculae; possible marrow expansion, not certain.',dd:'{Thalassemia}, {sickle cell} anemia, normal variation.',ref:'{Blood count} if clinically suspected.'});
+sistemik('s13',13,'r','Panoramik','Gigi sulung dengan pulpa besar (ragu)','ruang pulpa gigi sulung tampak besar',LOW({}),{
+ tmj:'Assessment {limited}; condyles not clearly shown.',les:'{No} focal destructive lesion.',loc:'{Not applicable}.',size:'{Not applicable}.',shape:'{Not applicable}.',margin:'{Not applicable}.',
+ gv:'{Panoramic} radiograph of a child with {mixed} dentition.',trab:'{Fine} trabecular pattern.',dens:'{No} definite change.',cort:'Cortex {continuous}.',oth1:'Small metal {screw}-like object above the left side (artifact or fixation).',
+ sv:'Primary molars with relatively large {pulp} chambers.',dent:'{Mixed} dentition; large {pulp} chambers; crowns look irregular.',supp:'Lamina dura {visible}.',lam:'{Intact}.',alv:'{No} clear loss.',rad:'No focal {radiolucency}.',int:'{Not applicable}.',eff:'{Not applicable}.',inf:'{Intact}.',
+ concl:'Possible dental developmental change; {not diagnostic}.',dd:'Normal primary teeth, {hypophosphatasia}, {rickets}, {hypoparathyroidism}.',ref:'Refer to {pediatric} dentist; serum {ALP}, calcium, phosphate if indicated.'});
+sistemik('s27',27,'r','Panoramik','Erupsi terlambat / banyak gigi impaksi (ragu)','banyak gigi belum erupsi dan gigi sulung tertinggal',LOW({lam:'{Intact} where visible.'}),{
+ tmj:'Assessment {limited}; condyles not clearly shown.',les:'{No} focal destructive lesion.',loc:'{Not applicable}.',size:'{Not applicable}.',shape:'{Not applicable}.',margin:'{Not applicable}.',
+ gv:'{Panoramic} radiograph with {mixed} dentition and many unerupted teeth.',trab:'{Normal} to fine.',dens:'{No} definite change.',cort:'{Continuous}.',oth1:'Small tooth-like structures above an {unerupted} lower right molar.',
+ sv:'Delayed eruption and {impaction} of several teeth.',dent:'Retained primary teeth; {impacted} premolars; tilted germs.',supp:'{No} generalized loss.',alv:'{No} clear change.',rad:'{No} focal destructive lesion.',int:'{Not applicable}.',eff:'Eruption {delayed}.',inf:'{Intact}.',
+ concl:'{Delayed} eruption pattern; systemic cause cannot be named from this film.',dd:'{Hypoparathyroidism}, {rickets}, {hypophosphatasia}, local causes of impaction.',ref:'Refer to {pediatric} dentist / orthodontist; endocrine work-up if indicated.'});
+sistemik('s24',24,'n','Panoramik','Tidak ada tanda sistemik khas (ada premolar impaksi)','premolar kiri atas impaksi',NORM,{
+ gv:'{Panoramic} radiograph of an adolescent.',oth1:'{Impacted} upper left premolar; developing third molars.',sv:'Local finding: {impacted} upper left premolar.',dent:'{Impacted} upper left premolar; third molar germs.'});
+sistemik('s25',25,'n','Panoramik','Tampak normal (pembanding)','pola tulang dan korteks yang normal',NORM,{
+ gv:'{Panoramic} radiograph of an adolescent with an essentially {normal} appearance.',oth1:'Well-pneumatized maxillary {sinuses}; developing third molars.',sv:'{No} abnormality.',dent:'Permanent dentition; {third molars} developing.'});
+sistemik('s07',7,'n','Panoramik','Tampak normal; 38 dan 48 impaksi horizontal','korteks tebal, lamina dura utuh',NORM,{
+ gv:'{Panoramic} radiograph of a young adult with permanent dentition.',oth1:'Both lower third molars horizontally {impacted}; mental foramina and hyoid visible.',sv:'Only local finding: {impacted} lower third molars.',dent:'Complete permanent dentition; 38 and 48 horizontally {impacted}.'},{extra:'File 26 adalah film yang sama dengan resolusi lebih besar.'});
+
+KASUS.sort((a,b)=>a.id.localeCompare(b.id));
+return{KASUS,KCONF,KWARN}})();
+
+/* ---------- Kumpulan Kasus: daftar, borang terisi, contoh di level ---------- */
+let KF='semua',KLAST=null;
+const KTABS=[['semua','Semua'],['cleft','👄 Celah'],['fraktur','🦴 Fraktur'],['sistemik','🩸 Sistemik']];
+const kBadge=c=>el('span',{className:'kconf '+KCONF[c.conf][1],textContent:KCONF[c.conf][0]});
+const kIn=f=>KASUS.filter(c=>f==='semua'||c.tag===f);
+const kBackList=Object.assign(()=>kasusHub(),{label:'← Kasus'});
+function kasusHub(tag){if(tag){KF=tag;KLAST=null}SAVE.tab='kasus';save();home();const n=KLAST&&document.getElementById('card-'+KLAST);if(n)n.scrollIntoView({block:'center'})}
+function kasusBody(){
+ return el('div',{},
+  el('div',{className:'card'},el('b',{textContent:'🗂️ Kumpulan Kasus'}),
+   el('p',{textContent:'Foto kasus yang borangnya sudah diisi. Enaknya: coba isi sendiri dulu (Terpandu / Ujian), baru buka Borang terisi.'}),
+   el('p',{className:'warnline',textContent:'⚠️ '+KWARN}),
+   el('p',{className:'dim',textContent:'Label di tiap kasus = seberapa yakin bacaannya. Yang "Ragu" jangan dipakai buat hafalan. Celah dan fraktur pakai Borang B (judul formnya occlusal/bitewing, padahal fotonya banyak yang panoramik dll.).'})),
+  el('div',{className:'chips'},...KTABS.map(([id,label])=>btn(`${label} (${kIn(id).length})`,()=>kasusHub(id),KF===id?'sel':''))),
+  ...kIn(KF).map(c=>{const b=bestOf(c);return el('div',{className:'card case',id:'card-'+c.id},
+   el('img',{loading:'lazy',src:IMG[c.img[0][0]],alt:''}),
+   el('div',{className:'nm'},el('b',{textContent:c.t}),el('span',{},kBadge(c),b==null?null:el('span',{className:'dim',textContent:'  Nilai terbaik: '+b+'%'})),
+    el('div',{className:'row left'},btn('📄 Borang terisi',()=>borangFilled(c)),btn('🧩 Terpandu',()=>{KLAST=c.id;borangGuided(c)}),btn('📝 Ujian',()=>{KLAST=c.id;borangExam(c)}))))}))}
+
+function borangFilled(c,back){
+ stop();KLAST=c.id;back=back||kBackList;
+ const V=viewer(c),P=paper(c,false),rows=rowsOf(c.f),whys=[];
+ rows.forEach(([key])=>{const[text,why]=c.a[key],w=el('small',{className:'why2',textContent:why,hidden:true});whys.push(w);
+  P.cells[key].append(el('div',{innerHTML:rich(text)}),w,...(c.m[key]?[btn('👁 Tunjuk di foto',()=>{ringOn=true;V.show(key);ringB.textContent='⭕ Sembunyikan tanda'},'tip')]:[]))});
+ let ringOn=!!c.m.region,whyOn=false;
+ const ringB=btn('⭕ Sembunyikan tanda',()=>{ringOn=!ringOn;V.show(ringOn?'region':'');ringB.textContent=ringOn?'⭕ Sembunyikan tanda':'⭕ Tampilkan tanda'});
+ const whyB=btn('💬 Tampilkan penjelasan',()=>{whyOn=!whyOn;whys.forEach(w=>w.hidden=!whyOn);whyB.textContent=whyOn?'💬 Sembunyikan penjelasan':'💬 Tampilkan penjelasan'});
+ const list=kIn(KF).includes(c)?kIn(KF):KASUS,i=list.indexOf(c);
+ const nav=back===kBackList?el('div',{className:'row left toolbar'},i>0?btn('← '+list[i-1].file,()=>borangFilled(list[i-1])):null,i<list.length-1?btn(list[i+1].file+' →',()=>borangFilled(list[i+1])):null):null;
+ bScreen(back,'📄 '+c.t,
+  el('div',{className:'card mini'},kBadge(c),el('p',{},el('b',{textContent:(c.conf==='y'?'Bacaan: ':c.conf==='n'?'Hasil: ':'Dugaan: ')+c.dx})),
+   el('p',{textContent:'Yang perlu dilihat: '+c.look+'.'}),el('p',{className:'dim',textContent:c.note+(c.info?' '+c.info:'')})),
+  el('div',{className:'row left toolbar'},c.m.region?ringB:null,whyB,
+   btn('🖨️ Cetak borang terisi',()=>borangPrint(c,Object.fromEntries(rows.map(([k])=>[k,plain(c.a[k][0])])),null,KWARN)),
+   btn('🧩 Terpandu',()=>borangGuided(c)),btn('📝 Ujian',()=>borangExam(c))),
+  el('div',{className:'borang'},el('div',{className:'side'},V.el),P.el),nav);
+ V.show(ringOn?'region':'')}
+
+/* foto kasus yang ditempel di bawah animasi level. Kasus "Ragu" sengaja tidak dipakai. */
+const REFS={c1:['c13','c06'],c4:['c06','c09','c08','c13'],c5:['c13','c03','c07'],c7:['c12','c16'],
+ t3:['f13'],t4:['f02','f01'],t6:['f03','f12','f06','f14','f11'],t7:['f14','f13','f09'],t8:['f09'],t10:['f09'],
+ h1:['s07','s25'],h2:['s22','s25'],h3:['s14','s25'],h4:['s05'],h6:['s04','s20','s21','s11','s12'],h7:['s14','s22','s12','s07']};
+function refStrip(l){
+ const list=(REFS[l.id]||[]).map(k=>KASUS.find(c=>c.id==='K'+k.toUpperCase())).filter(Boolean);
+ if(!list.length)return null;
+ return el('details',{className:'card refs'},el('summary',{textContent:`🖼️ Contoh dari Kumpulan Kasus (${list.length} foto)`}),
+  el('p',{className:'dim',textContent:KWARN}),
+  el('div',{className:'refgrid'},...list.map(c=>{const V=viewer(c);let on=false;
+   return el('div',{className:'ref'},V.el,el('p',{},el('b',{textContent:c.file+' '}),kBadge(c)),
+    el('p',{textContent:(c.conf==='s'?'Dugaan, cek: ':c.conf==='n'?'Pembanding: ':'Cari: ')+c.look+'.'}),
+    el('div',{className:'row left'},c.m.region?btn('⭕ Tunjuk',()=>{on=!on;V.show(on?'region':'')}):null,
+     btn('📄 Borang',()=>borangFilled(c,Object.assign(()=>lesson(l,0,true),{label:'← Level'})))))})))}
+
 const bestOf=c=>(SAVE.borang||{})[c.id];
 
 function finishBorang(c,pct){
  SAVE.borang=SAVE.borang||{};const old=SAVE.borang[c.id];
  if(old==null||pct>old){SAVE.borang[c.id]=pct;SAVE.xp+=Math.round((pct-(old||0))/4)}
  const st=pct>=80?3:pct>=60?2:1;
- learn.filter(l=>l.borang&&l.borang.f===c.f&&(!l.borang.tag||l.borang.tag===c.tag)).forEach(l=>SAVE.stars[l.id]=Math.max(SAVE.stars[l.id]||0,st));
+ if(!c.k)learn.filter(l=>l.borang&&l.borang.f===c.f&&(!l.borang.tag||l.borang.tag===c.tag)).forEach(l=>SAVE.stars[l.id]=Math.max(SAVE.stars[l.id]||0,st));
  save()}
 
 /* penampil foto + lingkaran penunjuk */
@@ -1386,7 +1786,7 @@ function paper(c,withScore){
  const head=el('tr',{},el('th',{textContent:'No.'}),el('th',{textContent:c.f==='A'?'Assessment Item':'Details'}),el('th',{textContent:F.answerHead}),withScore?el('th',{textContent:'Score'}):null);
  return{el:el('div',{className:'paper'},el('div',{className:'ptitle',textContent:F.title}),el('table',{className:'form'+(withScore?' scored':'')},el('thead',{},head),body)),cells,trs,scores}}
 
-function bScreen(back,title,...k){screen(el('div',{className:'hud'},btn('← Borang',back),el('b',{className:'btitle',textContent:title})),...k);app.className='wide'}
+function bScreen(back,title,...k){screen(el('div',{className:'hud'},btn(back.label||'← Borang',back),el('b',{className:'btitle',textContent:title})),...k);app.className='wide'}
 
 /* ---------- latihan terpandu ---------- */
 function borangGuided(c){
@@ -1395,7 +1795,7 @@ function borangGuided(c){
  let i=0,auto=false,autoUsed=false,gen=0;const wrong=new Set();
  const autoB=btn('▶ Putar otomatis',()=>{auto=!auto;if(auto)autoUsed=true;autoB.textContent=auto?'⏸ Jeda':'▶ Putar otomatis';autoB.classList.toggle('sel',auto);if(auto){const go=panel.querySelector('.nextrow');if(go)go.click();else step()}});
  const bar=el('i');
- bScreen(()=>borangHub(),'🧩 '+c.t,el('div',{className:'row left toolbar'},autoB,btn('📝 Ke mode ujian',()=>borangExam(c))),el('div',{className:'bar'},bar),el('p',{className:'dim',textContent:c.src+'. '+c.note}),
+ bScreen(c.k?kBackList:()=>borangHub(),'🧩 '+c.t,el('div',{className:'row left toolbar'},autoB,btn('📝 Ke mode ujian',()=>borangExam(c))),el('div',{className:'bar'},bar),el('p',{className:'dim',textContent:c.src+'. '+c.note}),
   el('div',{className:'borang'},el('div',{className:'side'},V.el,panel),P.el));
  const alive=g=>g===gen&&panel.isConnected;
  function step(){
@@ -1406,7 +1806,7 @@ function borangGuided(c){
   const pick=c.p[key];
   if(auto)return reveal();
   if(pick){const ok=[].concat(pick),w=el('div',{className:'chips'});
-   shuffle(VOC[VOCROW[c.f][key]]).forEach(t=>w.append(btn(t,e=>{if(ok.includes(t)){e.target.classList.add('ok');[...w.children].forEach(b=>b.disabled=true);beep(true);reveal(true)}else{wrong.add(key);e.target.classList.add('no');e.target.disabled=true;beep(false);panel.classList.add('shake');setTimeout(()=>panel.classList.remove('shake'),400)}})));
+   shuffle((c.o&&c.o[key])||VOC[VOCROW[c.f][key]]).forEach(t=>w.append(btn(t,e=>{if(ok.includes(t)){e.target.classList.add('ok');[...w.children].forEach(b=>b.disabled=true);beep(true);reveal(true)}else{wrong.add(key);e.target.classList.add('no');e.target.disabled=true;beep(false);panel.classList.add('shake');setTimeout(()=>panel.classList.remove('shake'),400)}})));
    panel.append(el('p',{textContent:'Pilih yang paling tepat untuk foto ini:'}),w)}
   else panel.append(el('p',{textContent:'💭 Jawab dulu di kepala (atau tulis di kertas), baru buka.'}),btn('Buka jawaban',e=>{e.target.remove();reveal()},'go'));
   function reveal(keep){
@@ -1418,12 +1818,12 @@ function borangGuided(c){
     const go=btn(last?'Selesai 🎉':'Baris berikutnya →',()=>{if(!alive(g))return;if(last)return end();i++;step()},'go nextrow');panel.append(go);panel.scrollTop=panel.scrollHeight;
     if(auto)setTimeout(()=>{if(alive(g)&&auto)go.click()},1600+text.length*22)}}}
  function end(){
-  gen++;const n=Object.keys(c.p).length,pct=Math.round((n-wrong.size)/n*100);V.show('');bar.style.width='100%';Object.values(P.trs).forEach(t=>t.classList.remove('act'));auto=false;
-  if(!autoUsed){finishBorang(c,Math.min(75,pct));beep(true);confetti()}
+  gen++;const n=Object.keys(c.p).length,pct=n?Math.round((n-wrong.size)/n*100):null;V.show('');bar.style.width='100%';Object.values(P.trs).forEach(t=>t.classList.remove('act'));auto=false;
+  if(!autoUsed&&n){finishBorang(c,Math.min(75,pct));beep(true);confetti()}
   panel.replaceChildren(el('b',{textContent:autoUsed?'Contoh pengisian selesai':'Latihan terpandu selesai 🎉'}),
-   el('p',{textContent:autoUsed?'Nilai nggak dihitung karena pakai putar otomatis.':`Pilihan benar di percobaan pertama: ${n-wrong.size}/${n} (${pct}%).`}),
-   el('p',{className:'dim',textContent:DISC}),
-   btn('📝 Sekarang isi sendiri (mode ujian)',()=>borangExam(c),'go'),btn('Kembali ke daftar kasus',()=>borangHub(),'go'))}
+   el('p',{textContent:autoUsed?'Nilai nggak dihitung karena pakai putar otomatis.':!n?'Kasus ini nggak pakai pilihan ganda, jadi nggak ada nilai.':`Pilihan benar di percobaan pertama: ${n-wrong.size}/${n} (${pct}%).`}),
+   el('p',{className:'dim',textContent:c.k?KWARN:DISC}),
+   btn('📝 Sekarang isi sendiri (mode ujian)',()=>borangExam(c),'go'),c.k?btn('📄 Lihat borang terisi',()=>borangFilled(c),'go'):null,btn('Kembali ke daftar kasus',()=>c.k?kasusHub():borangHub(),'go'))}
  step();
 }
 
@@ -1432,17 +1832,17 @@ function borangExam(c){
  stop();
  const rows=rowsOf(c.f),V=viewer(c),P=paper(c,true),draft=DRAFT[c.id]||(DRAFT[c.id]={}),areas={},score={};
  const total=el('div',{className:'total',hidden:true}),actions=el('div',{className:'row left toolbar'});
- const how=el('div',{className:'fb',hidden:true},el('b',{textContent:'Cek jawaban lu baris per baris'}),el('p',{textContent:'Skor awal ditebak dari kata kunci. Baca kuncinya, lalu koreksi sendiri: 2 = lengkap, 1 = sebagian, 0 = salah / kosong. Setelah itu tekan Simpan nilai di bawah.'}),el('p',{className:'dim',textContent:DISC}));
+ const how=el('div',{className:'fb',hidden:true},el('b',{textContent:'Cek jawaban lu baris per baris'}),el('p',{textContent:'Skor awal ditebak dari kata kunci. Baca kuncinya, lalu koreksi sendiri: 2 = lengkap, 1 = sebagian, 0 = salah / kosong. Setelah itu tekan Simpan nilai di bawah.'}),el('p',{className:'dim',textContent:c.k?KWARN:DISC}));
  const grow=t=>{t.style.height='auto';t.style.height=Math.max(44,t.scrollHeight+4)+'px'};
  rows.forEach(([key,no,label])=>{
   const t=el('textarea',{value:draft[key]||'',rows:1,ariaLabel:(no?no+'. ':'')+label,placeholder:'Tulis jawaban…'});areas[key]=t;
   t.oninput=()=>{draft[key]=t.value;saveDraft();grow(t)};t.onfocus=()=>V.show('');
-  const help=el('div',{className:'chips',hidden:true});const bank=VOC[(VOCROW[c.f]||{})[key]];
+  const help=el('div',{className:'chips',hidden:true});const bank=(c.o&&c.o[key])||VOC[(VOCROW[c.f]||{})[key]];
   let tools=null;
   if(bank){bank.forEach(v=>help.append(btn(v,()=>{t.value=(t.value?t.value.replace(/\s+$/,'')+' ':'')+v;t.oninput()})));tools=btn('💡 kosakata',()=>help.hidden=!help.hidden,'tip')}
   P.cells[key].append(t,...(tools?[tools,help]:[]))});
  const grade=btn('✅ Periksa jawaban',check,'go');
- bScreen(()=>borangHub(),'📝 '+c.t,el('p',{className:'dim',textContent:c.src+'. '+c.note+' Jawaban tersimpan otomatis.'}),how,
+ bScreen(c.k?kBackList:()=>borangHub(),'📝 '+c.t,el('p',{className:'dim',textContent:c.src+'. '+c.note+' Jawaban tersimpan otomatis.'}),how,
   el('div',{className:'borang'},el('div',{className:'side'},V.el),P.el),grade,actions,total);
  Object.values(areas).forEach(grow);
  actions.append(btn('🖨️ Cetak jawaban gw',()=>borangPrint(c,draft)),btn('🖨️ Cetak kosong + foto',()=>borangPrint(c)),btn('🧽 Kosongkan',()=>{if(confirm('Hapus semua jawaban untuk kasus ini?')){delete DRAFT[c.id];saveDraft();borangExam(c)}}),btn('🧩 Latihan terpandu',()=>borangGuided(c)));
@@ -1464,13 +1864,13 @@ function borangExam(c){
 }
 
 /* ---------- cetak ---------- */
-function borangPrint(c,answers,form){
+function borangPrint(c,answers,form,warn){
  const f=form||c.f,F=BF[f];let pr=document.getElementById('print');if(!pr){pr=el('div',{id:'print'});document.body.append(pr)}
  const head=el('div',{className:'phead'},...F.head.map(h=>el('div',{textContent:h+': ______________________'})));
  const imgs=c?el('div',{className:'pimgs'},...c.img.map(([n,cap])=>el('figure',{},el('img',{src:IMG[n]}),cap?el('figcaption',{textContent:cap}):null))):null;
  const body=el('tbody');F.rows.forEach(r=>body.append(r.h?el('tr',{},el('th',{textContent:r.no}),el('th',{colSpan:3,textContent:r.h})):el('tr',{},el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{className:'w',textContent:(answers&&answers[r[0]])||''}),el('td'))));
  body.append(el('tr',{},el('td'),el('td'),el('th',{textContent:'Total Score'}),el('td')));
- pr.replaceChildren(head,el('h2',{textContent:F.title}),...(imgs?[imgs]:[]),el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'No.'}),el('th',{textContent:f==='A'?'Assessment Item':'Details'}),el('th',{textContent:F.answerHead}),el('th',{textContent:'Score'}))),body));
+ pr.replaceChildren(head,el('h2',{textContent:F.title}),...(imgs?[imgs]:[]),...(warn?[el('p',{textContent:warn})]:[]),el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'No.'}),el('th',{textContent:f==='A'?'Assessment Item':'Details'}),el('th',{textContent:F.answerHead}),el('th',{textContent:'Score'}))),body));
  Promise.all([...pr.querySelectorAll('img')].map(i=>i.decode().catch(()=>0))).then(()=>window.print())}
 
 /* ---------- kamus & contekan ---------- */
@@ -1497,6 +1897,7 @@ function borangBody(filter){
   el('div',{className:'card'},el('b',{textContent:'🎯 Targetnya: bisa ngisi borang sendiri'}),el('ol',{},el('li',{textContent:'Kamus borang: pahami tiap baris minta apa.'}),el('li',{textContent:'🧩 Terpandu: borang terisi baris demi baris, lu nebak bagian pentingnya, fotonya ditunjuk.'}),el('li',{textContent:'📝 Ujian: isi sendiri dari nol, cocokkan dengan kunci, lihat total skor.'}))),
   ...forms.map(f=>{const F=BF[f],list=CASES.filter(c=>c.f===f&&(!filter||!filter.tag||c.tag===filter.tag));
    return el('section',{},el('h2',{textContent:F.ic+' '+F.short}),el('p',{className:'dim',textContent:'Dipakai untuk: '+F.use}),
+    filter?btn('🗂️ Contoh lain di Kumpulan Kasus',()=>kasusHub(filter.tag||'sistemik'),'go'):null,
     el('div',{className:'row left'},btn('📖 Kamus borang',()=>borangKamus(f)),f==='A'?btn('🩺 Contekan penyakit',()=>borangCheat()):null,btn('🖨️ Cetak borang kosong',()=>borangPrint(null,null,f))),
     ...list.map(c=>{const b=bestOf(c);return el('div',{className:'card case'},el('img',{src:IMG[c.img[0][0]],alt:''}),
      el('div',{className:'nm'},el('b',{textContent:c.id+' · '+c.t}),el('span',{className:'dim',textContent:b==null?'Belum dikerjakan':'Nilai terbaik: '+b+'%'}),
@@ -1539,9 +1940,10 @@ function home(){
  const xp=SAVE.xp,ri=RANKS.reduce((a,r,i)=>xp>=r[0]?i:a,0),nx=RANKS[ri+1];
  const done=learn.filter(l=>SAVE.stars[l.id]).length;
  const tabs=el('div',{className:'tabs',role:'tablist'});
- [['borang','📝 Borang'],...WORLDS.map(w=>[w.id,w.ic+' '+w.short]),['gal','🎬 Animasi']].forEach(([id,label])=>{const b=btn(label,()=>{SAVE.tab=id;save();home()},SAVE.tab===id?'sel':'');b.role='tab';b.ariaSelected=SAVE.tab===id;tabs.append(b)});
+ [['borang','📝 Borang'],['kasus','🗂️ Kumpulan Kasus'],...WORLDS.map(w=>[w.id,w.ic+' '+w.short]),['gal','🎬 Animasi']].forEach(([id,label])=>{const b=btn(label,()=>{SAVE.tab=id;save();home()},SAVE.tab===id?'sel':'');b.role='tab';b.ariaSelected=SAVE.tab===id;tabs.append(b)});
  let body;
  if(SAVE.tab==='borang')body=borangBody();
+ else if(SAVE.tab==='kasus')body=kasusBody();
  else if(SAVE.tab==='gal'){body=el('div',{},el('p',{className:'dim',textContent:'Semua animasi bisa dibuka kapan aja, tanpa harus buka level.'}),
   ...WORLDS.filter(w=>w.id!=='final').map(w=>el('section',{},el('h3',{textContent:w.name}),...w.levels.filter(l=>l.scenes).map(l=>el('div',{className:'card mini'},el('b',{textContent:l.ic+' '+l.n}),el('div',{className:'row left'},...l.scenes.map((s,k)=>btn((s.ctl||s.tap?'🎮 ':'▶ ')+s.t,()=>lesson(l,k)))))))))}
  else{const w=WORLDS.find(x=>x.id===SAVE.tab)||WORLDS[0],wd=w.levels.filter(l=>SAVE.stars[l.id]).length;
@@ -1564,7 +1966,7 @@ function home(){
   el('p',{className:'dim'},el('label',{},mute,' Suara')),
   btn('Reset progres',()=>{if(confirm('Hapus semua progres game?')){SAVE={xp:0,stars:{},wrong:[],free:false,mute:SAVE.mute,tab:SAVE.tab,v2:true,borang:{}};DRAFT={};saveDraft();save();home()}}));
 }
-function lesson(l,at=0){stop();const box=el('div',{className:'player'});screen(box);Player(box,l,{at,back:home,done:()=>challenge(l),startLabel:'Mulai tantangan ⚡'})}
+function lesson(l,at=0,openRefs){stop();const box=el('div',{className:'player'});screen(box);Player(box,l,{at,back:home,done:()=>challenge(l),startLabel:'Mulai tantangan ⚡'});const r=refStrip(l);if(r){r.open=!!openRefs;box.append(r)}}
 
 /* ---------- tantangan ---------- */
 function pool(l){const b=l.boss,ws=b.world?[WORLDS.find(w=>w.id===b.world)]:WORLDS;
