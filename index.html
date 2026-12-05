@@ -142,7 +142,6 @@ table.cheat{width:100%;border-collapse:collapse}.cheat th,.cheat td{border:1px s
 /* kumpulan kasus */
 .kconf{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:0 10px;border:1px solid}
 .kconf.ok{color:var(--ok)}.kconf.mid{color:var(--warn)}.kconf.bad{color:var(--no)}.kconf.nil{color:var(--dim)}
-.warnline{color:var(--warn);font-size:14px}
 .why2{display:block;color:#555;margin:4px 0}
 .refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:10px}
 .ref .viewer{position:static;max-height:none;text-align:center}.ref .viewer figure{margin:0}.ref .shot img{max-height:230px}
@@ -1369,10 +1368,10 @@ const {KASUS,KCONF,KWARN}=(()=>{
 const RINGS={"c01":[[0,0.474,0.569,0.032,0.069],[0,0.444,0.512,0.036,0.041]],"c02":[[0,0.216,0.559,0.021,0.067],[0,0.809,0.616,0.026,0.05]],"c03":[[0,0.524,0.472,0.026,0.069]],"c05":[[0,0.533,0.526,0.022,0.095]],"c06":[[0,0.528,0.457,0.044,0.078]],"c07":[[0,0.564,0.518,0.042,0.096]],"c08":[[0,0.539,0.483,0.028,0.084]],"c09":[[0,0.486,0.495,0.031,0.093]],"c10":[[0,0.561,0.519,0.033,0.1]],"c11":[[0,0.464,0.485,0.031,0.134]],"c12":[[0,0.511,0.497,0.022,0.099]],"c13":[[0,0.469,0.395,0.014,0.069],[0,0.556,0.395,0.017,0.069]],"c14":[[0,0.456,0.501,0.017,0.086]],"c15":[[0,0.528,0.567,0.022,0.069]],"c16":[[0,0.548,0.491,0.021,0.029]],"c17":[[0,0.553,0.464,0.019,0.043]],"f01":[[0,0.495,0.761,0.495,0.028],[0,0.778,0.844,0.057,0.078]],"f02":[[0,0.608,0.333,0.069,0.086]],"f03":[[0,0.494,0.811,0.031,0.133],[0,0.559,0.35,0.041,0.283]],"f04":[[0,0.636,0.509,0.053,0.032]],"f05":[[0,0.519,0.125,0.081,0.069],[0,0.394,0.467,0.05,0.056]],"f06":[[0,0.652,0.85,0.028,0.072]],"f07":[[0,0.837,0.608,0.051,0.042],[0,0.494,0.722,0.025,0.1]],"f08":[[0,0.299,0.5,0.08,0.067]],"f09":[[0,0.767,0.604,0.061,0.184]],"f10":[[0,0.797,0.205,0.053,0.047]],"f11":[[0,0.558,0.631,0.047,0.159],[0,0.197,0.531,0.031,0.094]],"f12":[[0,0.453,0.734,0.047,0.151]],"f13":[[0,0.685,0.806,0.065,0.062]],"f14":[[0,0.308,0.725,0.058,0.076]],"s03":[[0,0.489,0.074,0.278,0.056]],"s04":[[0,0.335,0.253,0.262,0.136]],"s05":[[0,0.735,0.8,0.24,0.189],[0,0.826,0.269,0.062,0.075]],"s07":[[0,0.235,0.516,0.041,0.064],[0,0.802,0.516,0.041,0.064]],"s09":[[0,0.307,0.458,0.049,0.127],[0,0.144,0.628,0.05,0.128]],"s10":[[0,0.521,0.125,0.288,0.097]],"s11":[[0,0.171,0.228,0.057,0.05],[0,0.705,0.228,0.046,0.039],[0,0.293,0.569,0.037,0.042]],"s12":[[0,0.183,0.74,0.083,0.143]],"s20":[[0,0.528,0.079,0.317,0.062]],"s21":[[0,0.5,0.118,0.244,0.068],[0,0.064,0.6,0.047,0.214]],"s22":[[0,0.283,0.876,0.106,0.092]],"s23":[[0,0.206,0.815,0.139,0.119]],"s24":[[0,0.673,0.591,0.036,0.084]],"s27":[[0,0.247,0.69,0.053,0.094],[0,0.642,0.773,0.036,0.077]]};
 const MORE={"s04":["loc","int","les"],"s20":["loc","int","les"],"s21":["loc","int","les"],"s11":["loc","les","cort"],"s10":["loc","les"],"s22":["cort","inf"],"s12":["cort","inf"],"s09":["trab"],"s23":["trab"],"s27":["dent","eff"],"s07":["dent","oth1"],"s24":["dent","oth1"],"s03":["cort"],"s05":["eff"]};
 /* ============ KUMPULAN KASUS (foto kasus IKGK 6) ============ */
-/* Semua bacaan di blok ini dibuat AI (Claude) dari fotonya, BELUM diverifikasi dosen.
+/* Bacaan di blok ini BELUM diverifikasi dosen.
    conf: y = cukup yakin, s = sedang, r = ragu, n = tanpa tanda khas */
 const KCONF={y:['Cukup yakin','ok'],s:['Sedang','mid'],r:['Ragu','bad'],n:['Tanpa tanda khas','nil']};
-const KWARN='Bacaan ini dibuat AI (Claude) dari fotonya saja dan belum diverifikasi dosen. Jangan dianggap kunci resmi.';
+const KWARN='Bukan kunci resmi, cocokkan lagi ke dosen.';
 /* penjelasan standar per baris */
 const KX={
  B:{proj:'Sebut jenis foto dan regio sebelum menyebut kelainan.',region:'Rahang, regio, sisi, nomor gigi (FDI).',rad:'Gelap = radiolusen, putih = radiopak.',loc:'Sebut titik awal, arah, dan titik akhir.',shape:'Bentuk dulu, lalu ukuran dengan patokan lebar gigi.',border:'Tegas atau tidak, ada garis putih (korteks) atau tidak.',int:'Isi di dalam kelainan.',eff:'Cek gigi, tulang, sinus, dan korteks di sekitarnya.',rdx:'Nama kelainan + sisi + regio.',dd:'Hal lain yang gambarannya bisa mirip.',ref:'Rujukan + pemeriksaan lanjutan.'},
@@ -1646,7 +1645,7 @@ sistemik('s14',14,'y','Panoramik','Hiperparatiroid (sama dengan foto slide SL 3 
  trab:'Fine {granular} (ground-glass) appearance.',dens:'Generalized {decreased} density.',cort:'Cortices {thin} and indistinct, including the inferior border.',oth1:'Maxillary {sinus} floor poorly defined; several {restorations}.',
  sv:'Diffuse demineralization with {loss of lamina dura}.',dent:'Several {missing} teeth; tilted lower right molar; an {impacted} tooth in the lower left anterior region.',supp:'{Lamina dura} and alveolar bone altered throughout.',lam:'{Lost} / indistinct.',pdl:'{Indistinct}.',alv:'{Decreased} density.',
  les:'No discrete brown tumor; change is {diffuse}.',loc:'{Generalized}, both jaws.',rad:'{Radiolucent}.',size:'{Generalized}.',shape:'{Diffuse}.',margin:'{Ill-defined}.',int:'{Granular}.',eff:'{Loss of lamina dura}, cortical {thinning}.',inf:'{Thin} and less distinct.',
- concl:'Generalized demineralization, granular bone and loss of lamina dura, suggestive of {hyperparathyroidism}.',dd:'Renal {osteodystrophy}, {osteoporosis}, {osteomalacia}.',ref:'Refer to {internist/endocrinologist}; PTH, calcium, phosphate, {ALP}.'},{p:{concl:'Hyperparathyroidism',trab:'granular (ground glass)',dens:'generalized decreased'},extra:'Judul "Hyperparathyroidism" berasal dari slide; rincian barisnya bacaan AI.'});
+ concl:'Generalized demineralization, granular bone and loss of lamina dura, suggestive of {hyperparathyroidism}.',dd:'Renal {osteodystrophy}, {osteoporosis}, {osteomalacia}.',ref:'Refer to {internist/endocrinologist}; PTH, calcium, phosphate, {ALP}.'},{p:{concl:'Hyperparathyroidism',trab:'granular (ground glass)',dens:'generalized decreased'},extra:'Judul "Hyperparathyroidism" berasal dari slide.'});
 sistemik('s12',12,'s','Panoramik','Suspek thalassemia (ekspansi sumsum)','korteks sangat tipis, rongga sumsum lebar, trabekula kasar',PANO,{
  gv:'{Panoramic} radiograph of a child with {mixed} dentition and a porous bone pattern.',trab:'{Coarse} trabeculae with {large marrow spaces}.',dens:'{Decreased} density.',cort:'Inferior cortex and angle very {thin}.',oth1:'Maxillary sinuses not clearly seen / {obscured}.',
  sv:'{Marrow} expansion in both jaws.',dent:'{Mixed} dentition, crowding and many unerupted germs.',supp:'{Thin} follicle borders and lamina dura.',lam:'{Thin}.',pdl:'No marked {widening}.',alv:'{Porous}.',
@@ -1714,8 +1713,7 @@ function kasusBody(){
  return el('div',{},
   el('div',{className:'card'},el('b',{textContent:'🗂️ Kumpulan Kasus'}),
    el('p',{textContent:'Foto kasus yang borangnya sudah diisi. Enaknya: coba isi sendiri dulu (Terpandu / Ujian), baru buka Borang terisi.'}),
-   el('p',{className:'warnline',textContent:'⚠️ '+KWARN}),
-   el('p',{className:'dim',textContent:'Label di tiap kasus = seberapa yakin bacaannya. Yang "Ragu" jangan dipakai buat hafalan. Celah dan fraktur pakai Borang B (judul formnya occlusal/bitewing, padahal fotonya banyak yang panoramik dll.).'})),
+   el('p',{className:'dim',textContent:KWARN+' Label di tiap kasus = seberapa yakin bacaannya. Yang "Ragu" jangan dipakai buat hafalan. Celah dan fraktur pakai Borang B (judul formnya occlusal/bitewing, padahal fotonya banyak yang panoramik dll.).'})),
   el('div',{className:'chips'},...KTABS.map(([id,label])=>btn(`${label} (${kIn(id).length})`,()=>kasusHub(id),KF===id?'sel':''))),
   ...kIn(KF).map(c=>{const b=bestOf(c);return el('div',{className:'card case',id:'card-'+c.id},
    el('img',{loading:'lazy',src:IMG[c.img[0][0]],alt:''}),
