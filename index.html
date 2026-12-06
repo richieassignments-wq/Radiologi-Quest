@@ -1369,9 +1369,9 @@ const RINGS={"c01":[[0,0.474,0.569,0.032,0.069],[0,0.444,0.512,0.036,0.041]],"c0
 const MORE={"s04":["loc","int","les"],"s20":["loc","int","les"],"s21":["loc","int","les"],"s11":["loc","les","cort"],"s10":["loc","les"],"s22":["cort","inf"],"s12":["cort","inf"],"s09":["trab"],"s23":["trab"],"s27":["dent","eff"],"s07":["dent","oth1"],"s24":["dent","oth1"],"s03":["cort"],"s05":["eff"]};
 /* ============ KUMPULAN KASUS (foto kasus IKGK 6) ============ */
 /* Bacaan di blok ini BELUM diverifikasi dosen.
-   conf: f = jawaban teman, q = teman ragu, n = belum ada jawaban teman (bacaan sendiri) */
-const KCONF={f:['Jawaban teman','ok'],q:['Teman ragu','mid'],n:['Belum ada jawaban teman','nil']};
-const KWARN='Isinya mengikuti jawaban teman dan belum dicek dosen, jadi cocokkan lagi ke dosen.';
+   conf: f = sudah terisi, j = dari jurnal, q = belum pasti, n = bacaan sendiri */
+const KCONF={f:['','ok'],j:['Dari jurnal','ok'],q:['Belum pasti','mid'],n:['Bacaan sendiri','nil']};
+const KWARN='Belum dicek dosen, jadi cocokkan lagi ke dosen.';
 /* penjelasan standar per baris */
 const KX={
  B:{proj:'Sebut jenis foto dan regio sebelum menyebut kelainan.',region:'Rahang, regio, sisi, nomor gigi (FDI).',rad:'Gelap = radiolusen, putih = radiopak.',loc:'Sebut titik awal, arah, dan titik akhir.',shape:'Bentuk dulu, lalu ukuran dengan patokan lebar gigi.',border:'Tegas atau tidak, ada garis putih (korteks) atau tidak.',int:'Isi di dalam kelainan.',eff:'Cek gigi, tulang, sinus, dan korteks di sekitarnya.',rdx:'Nama kelainan + sisi + regio.',dd:'Hal lain yang gambarannya bisa mirip.',ref:'Rujukan + pemeriksaan lanjutan.'},
@@ -1699,9 +1699,9 @@ sistemik('s25',25,'n','Panoramik','Tampak normal (pembanding)','pola tulang dan 
 sistemik('s07',7,'n','Panoramik','Tampak normal; 38 dan 48 impaksi horizontal','korteks tebal, lamina dura utuh',NORM,{
  gv:'{Panoramic} radiograph of a young adult with permanent dentition.',oth1:'Both lower third molars horizontally {impacted}; mental foramina and hyoid visible.',sv:'Only local finding: {impacted} lower third molars.',dent:'Complete permanent dentition; 38 and 48 horizontally {impacted}.'},{extra:'File 26 adalah film yang sama dengan resolusi lebih besar.'});
 
-/* ---------- jawaban teman = patokan utama ---------- */
+/* ---------- bacaan terbaru per kasus ---------- */
 KRDX.push('Vertical root fracture');KPROJ.push('lateral cephalometric');AOPT.concl.push('Hypophosphatasia');
-const T=(en,id)=>[en,id?'Jawaban teman: '+id+'.':undefined];
+const T=(en,id)=>[en,id?id.charAt(0).toUpperCase()+id.slice(1)+'.':undefined];
 function upd(key,o){
  const c=KASUS.find(x=>x.key===key);if(!c)throw new Error('kasus '+key);
  const {a,pm,m,...rest}=o;Object.assign(c,rest);
@@ -1732,7 +1732,7 @@ cl('c01',{sd:'s',size:'3 cm (uncertain)',look:'defek RA kiri dari 21 sampai dasa
  loc:'Region 2: extends {superoinferiorly} from tooth 21, across the palate, to the wall of the {nasal fossa} floor.',locI:'regio 2; meluas secara superoinferior dari gigi 21 melewati palatum hingga dinding dasar fossa nasal',
  eff:'{Agenesis} of 22; {malposition} of 21, 23, 11 and 22; {impaction} of 13.',effI:'agenesis gigi 22; malposisi gigi 21, 23, 11, 22; impaksi gigi 13'});
 cl('c02',{sd:'s',q:1,norings:1,look:'celah regio 2 antara 21 dan 22 sampai dasar sinus; septum nasi deviasi',
- info:'Header identitas pasien di film asli dipotong. Teman menulis 7 clues tanpa radiodiagnosis; sisi kiri disimpulkan dari regio 2.',
+ info:'Header identitas pasien di film asli dipotong. Di sumbernya hanya ada 7 clues tanpa radiodiagnosis; sisi kiri disimpulkan dari regio 2.',
  loc:'Region 2: extends {superoinferiorly} between teeth 21 and 22 down to the floor of the {maxillary sinus}.',locI:'regio 2; meluas secara superoinferior di antara gigi 21 dan 22 hingga dasar sinus maksilaris',
  eff:'Discontinuity of the maxillary sinus floor; {nasal septum} deviation.',effI:'diskontinuitas sinus maksilaris; deviasi nasal septum'});
 cl('c03',{sd:'s',look:'celah RA kiri 21–23; 22 dan 13 tidak ada, 23 dan 15 impaksi',
@@ -1754,8 +1754,8 @@ cl('c10',{sd:'s',look:'celah lebar RA kiri pada anak, septum nasi deviasi',eff:'
 cl('c11',{sd:'d',look:'celah RA kanan 11–14; 12, 13 dan 22 tidak ada, ada gigi persisten',
  loc:'Region 1: {superoinferiorly} from teeth 11–14 down to the floor of the {maxillary sinus}.',locI:'regio 1; meluas secara superoinferior dari 11 - 14 hingga dasar sinus maxillary',
  eff:'{Agenesis} of 12, 13 and 22; {malposition} of 11 and 21; a {persistent} (retained) tooth.',effI:'agenesis gigi 12, 13, 22; malposisi gigi 11, 21; ada gigi persisten'});
-cl('c12',{sd:'b',q:1,norings:1,look:'celah kedua sisi (teman ragu), ortodonti RA',
- info:'Di jawaban teman, caption foto tertulis "unilateral" tapi 7 clues dan radiodiagnosisnya "bilateral" (teksnya sama dengan kasus 13), jadi teman sendiri belum pasti.',
+cl('c12',{sd:'b',q:1,norings:1,look:'celah kedua sisi (belum pasti), ortodonti RA',
+ info:'Di sumbernya, caption foto tertulis "unilateral" tapi 7 clues dan radiodiagnosisnya "bilateral" (teksnya sama dengan kasus 13), jadi belum pasti.',
  loc:'Both regions 1 and 2: {superoinferiorly} across the incisor regions down to the floor of the {nasal fossa}.',locI:'terdapat pada kedua regio 1 dan 2; meluas secara superoinferior pada insisif regio 1 dan 2 hingga dasar fossa nasal',
  eff:'{Malposition} of teeth; {supernumerary} teeth.',effI:'gigi malposisi; supernumerary teeth'});
 cl('c13',{sd:'b',look:'celah kedua sisi: premaksila berisi dua insisif sentral terpisah',
@@ -1764,7 +1764,7 @@ cl('c13',{sd:'b',look:'celah kedua sisi: premaksila berisi dua insisif sentral t
 cl('c14',{sd:'d',size:'3 cm',look:'celah RA kanan pada dewasa, 11, 12, 21, 22 malposisi',
  loc:'Region 1: {superoinferiorly} from the incisor region (tooth 21 as written) through the {maxillary sinus}.',locI:'regio 1; meluas secara superoinferior dari 21 melewati sinus maxillary',
  eff:'{Malposition} of 11, 12, 21 and 22.',effI:'malposisi gigi 11, 12, 21, 22'});
-upd('c15',{conf:'n',info:'Di jawaban teman, kasus ini hanya ada fotonya, belum ada jawaban tertulis. Isi borang ini bacaan sendiri.'});
+upd('c15',{conf:'n',info:'Kasus ini belum ada jawaban tertulis di sumbernya. Isi borang ini bacaan sendiri.'});
 cl('c16',{sd:'d',norings:1,look:'celah RA kanan 11–12 sampai sinus; gigi berbraket',
  loc:'Region 1: {superoinferiorly} from teeth 11–12 down to the inferior border of the {maxillary sinus}.',locI:'regio 1; meluas secara superoinferior dari gigi 11 - 12 hingga batas inferior sinus maksilaris',
  eff:'{Malposition} of teeth.',effI:'gigi malposisi'});
@@ -1791,18 +1791,18 @@ function fk(key,o){
 }
 const kp=(proj,rdx,extra)=>({proj,rad:'radiolucent',shape:'linear',rdx,...(extra||{})});
 fk('f01',{dx:'Fraktur dentoalveolar anterior RB (akar 31, 41–43)',look:'garis melintang di akar gigi anterior RB',p:kp('periapical',['Alveolar fracture','Horizontal root fracture']),
- info:'Teman: caption tertulis "21 22 23" tapi 7 clues menyebut akar 31, 41, 42, 43. Arah garis ditulis horizontal, tapi radiodiagnosisnya ditulis "root fracture (vertically)".',
+ info:'Caption tertulis "21 22 23" tapi 7 clues menyebut akar 31, 41, 42, 43. Arah garis ditulis horizontal, tapi radiodiagnosisnya ditulis "root fracture (vertically)".',
  projEn:'{Periapical} radiograph.',projI:'proyeksi periapikal',region:'{Mandibular} anterior teeth, regions 3 and 4.',regionI:'regio 3 & 4',
  loc:'Part of the {root} of 31 and the roots of 41, 42 and 43.',locI:'pada sebagian akar gigi 31; pada akar 41 42 43',
  shape:'{Horizontal} fracture, about 5 cm.',shapeI:'bentuk: fraktur horizontal; ukuran kurleb 5 cm',
  eff:'{Lamina dura} interrupted and irregular; increased radiodensity of the {trabeculae}.',effI:'lamina dura terputus; lamina dura irregular; peningkatan radiodensitas pada trabekular',
  rdx:'{Dentoalveolar} fracture with {root fracture} of the lower anterior teeth.',rdxI:'caption dentoalveolar fracture; radiodiagnosis root fracture'});
 fk('f02',{dx:'Fraktur alveolar dengan ekstrusi gigi',look:'gigi 21 dan 22 tampak keluar dari soket (ekstrusi)',p:kp('periapical',['Alveolar fracture','Tooth luxation'],{shape:'irregular'}),
- info:'Teman hanya menulis caption "alveolar fracture - ekstrusi" (tanpa 7 clues).',
+ info:'Di sumbernya hanya ada caption "alveolar fracture - ekstrusi" (tanpa 7 clues).',
  projEn:'{Periapical} radiograph of the {maxillary} anterior teeth.',projI:'(tanpa keterangan proyeksi)',region:'{Anterior maxilla}, teeth {21} and {22}.',regionI:'(tanpa keterangan regio)',
  rdx:'{Alveolar} fracture with {extrusion} of the teeth.',rdxI:'caption: alveolar fracture - ekstrusi'});
 fk('f03',{dx:'Fraktur simfisis (dentoalveolar)',look:'garis vertikal di garis tengah, jarak antar insisif melebar',p:kp('periapical','Symphyseal fracture',{shape:'linear'}),
- info:'Teman ragu proyeksinya periapikal atau oklusal. Di caption ditulis gigi 11, 12, 21, padahal ini rahang bawah.',
+ info:'Proyeksinya belum pasti, periapikal atau oklusal. Di caption ditulis gigi 11, 12, 21, padahal ini rahang bawah.',
  projEn:'{Periapical} (or {occlusal}) radiograph.',projI:'periapikal ATAU oklusal (tidak yakin)',region:'{Mandibular} {symphysis}, between the central incisors; regions 3 and 4.',regionI:'regio 3 & 4; regio simfisis di antara 11 dan 21',
  loc:'From the {alveolar process} down to near the inferior border of the mandible at the symphysis.',locI:'meluas dari prosesus alveolaris hingga mendekati tepi inferior mandibula di simfisis',
  shape:'{Vertical}.',shapeI:'vertikal',
@@ -1810,14 +1810,14 @@ fk('f03',{dx:'Fraktur simfisis (dentoalveolar)',look:'garis vertikal di garis te
  rdx:'{Fracture} of the mandibular {symphysis} (dentoalveolar).',rdxI:'dentoalveolar trauma / regio simfisis',
  ref:T('Further imaging with a mandibular {occlusal} (topographic) view at 45° to show the symphysis fracture, and {CBCT}.','pemeriksaan lanjutan oklusal topografi RB 45° untuk menunjukkan fraktur regio simfisis; CBCT')});
 fk('f04',{dx:'Fraktur akar vertikal gigi 47 (akar mesial)',look:'garis di akar mesial molar RB',p:kp('periapical','Vertical root fracture'),
- info:'Teman menulis gigi 47 di caption dan 37 di 7 clues. Rujukan di jawaban teman belum diisi, jadi baris rujukan di sini bacaan sendiri.',
+ info:'Caption menulis gigi 47 dan 7 clues menulis 37. Rujukan belum ada di sumbernya, jadi baris rujukan di sini bacaan sendiri.',
  projEn:'{Periapical} radiograph.',projI:'proyeksi periapikal',region:'Region 4, lower right {molar} (47).',regionI:'regio 4',
  loc:'On the {mesial root} of the molar, extending across the width of the root.',locI:'pada akar mesial gigi; perluasan melintang selebar akar',
  shape:'{Vertical} fracture, about 2 cm (as long as the root).',shapeI:'fraktur vertikal; ukuran kurleb 2 cm seukuran akar gigi',
  eff:'{Lamina dura} interrupted and thickened.',effI:'lamina dura terputus; lamina dura menebal',
  rdx:'{Root fracture} ({vertical}).',rdxI:'root fracture',noref:1});
-fk('f05',{q:1,m:{},dx:'Radiolusen di furkasi molar RB, jenis fraktur belum pasti (teman ragu)',look:'radiolusen di furkasi molar RB',p:{proj:'periapical'},
- info:'Teman sendiri menulis "masih gatau" untuk kasus ini. Rujukan belum diisi di jawaban teman, jadi baris rujukan di sini bacaan sendiri.',
+fk('f05',{q:1,m:{},dx:'Radiolusen di furkasi molar RB, jenis fraktur belum pasti',look:'radiolusen di furkasi molar RB',p:{proj:'periapical'},
+ info:'Di sumbernya kasus ini belum pasti ("masih gatau"). Rujukan belum ada, jadi baris rujukan di sini bacaan sendiri.',
  projEn:'{Periapical} radiograph.',projI:'proyeksi periapikal',region:'Region 3, lower left {molar} (37) and its alveolar bone.',regionI:'regio 3 pada gigi 37 dan tulang alveolar gigi 37',
  loc:'Radiolucency in the alveolar bone at the {bifurcation} of the molar.',locI:'gambaran radiolusen pada tulang alveolar di bifurkasi gigi 37',
  shape:'{Vertical}, about 5 cm.',shapeI:'vertikal; ukuran 5 cm kurleb',
@@ -1844,7 +1844,7 @@ fk('f09',{dx:'Fraktur arkus zigomatikus kiri (ZMC)',look:'arkus kiri patah-patah
  shape:'{Vertical}, about 3 cm.',shapeI:'vertikal; 3 cm',eff:'{Discontinuity} of the zygomatic arch fragments.',effI:'diskontinuitas fragmen arch zygomaticus',
  rdx:'{Zygomaticomaxillary} complex (ZMC) fracture; left {zygomatic arch}.',rdxI:'ZMC'});
 fk('f10',{dx:'Fraktur kondilus mandibula kiri, displacement ke medial',look:'kondilus kiri patah dan bergeser ke medial',p:kp('posteroanterior (PA) mandible','Condylar fracture'),
- info:'Teman hanya menulis caption "condyl sinistra, displacement ke medial" (tanpa 7 clues). Baris lain di sini bacaan sendiri.',
+ info:'Di sumbernya hanya ada caption "condyl sinistra, displacement ke medial" (tanpa 7 clues). Baris lain di sini bacaan sendiri.',
  projEn:'{Posteroanterior} (PA) radiograph of the mandible.',projI:'(tanpa keterangan proyeksi)',region:'{Left} {condyle}.',regionI:'condyl sinistra',
  shape:'{Linear} fracture; condylar fragment displaced {medially}.',shapeI:'fraktur condyl, displacement ke medial',
  eff:'Condylar fragment displaced {medially}.',effI:'displacement ke medial',
@@ -1860,7 +1860,7 @@ fk('f12',{dx:'Fraktur simfisis–parasimfisis kanan (antara 43 dan 45)',look:'ga
  shape:'{Oblique}, about 5 cm.',shapeI:'oblique fracture; kurleb 5 cm',eff:'{Root fracture} of 43; {step} deformity; bone fragments {discontinuous}.',effI:'gigi 43 terdapat root fracture; step deformity; fragmen tulang diskontinu',
  rdx:'{Fracture} of the {symphysis}–{parasymphysis} (right).',rdxI:'simfisis - parasimfisis'});
 fk('f13',{dx:'Fraktur korpus mandibula kiri (oblique)',look:'garis oblique di korpus kiri dari apeks 34 sampai tepi bawah',p:kp('panoramic','Mandibular body fracture'),
- info:'Di jawaban teman, kasus ini ditulis "CASE 15 - 13" (film 13 dan 15 sama persis).',
+ info:'Di sumbernya kasus ini ditulis "CASE 15 - 13" (film 13 dan 15 sama persis).',
  projEn:'{Panoramic} radiograph.',projI:'panoramik',region:'Region 3, {left} mandibular {body}.',regionI:'regio 3, di apikal gigi 34 pada korpus mandibula',
  loc:'From the apex of tooth 34 on the {body} of the mandible down to the {inferior} cortex.',locI:'radiolusensi meluas dari apikal gigi 34 hingga korteks inferior mandibula',
  shape:'{Oblique} fracture, about 5 cm.',shapeI:'fraktur oblique; kurang lebih 5 cm',eff:'Fragments {separated} with {discontinuity}; {lamina dura} interrupted; PDL space at the apex widened.',effI:'fragmen terpisah, terdapat diskontinuitas; lamina dura terputus; PDL pada apikal gigi melebar',
@@ -1908,25 +1908,43 @@ sy('s01','hpt',{dx:'Hiperparatiroidisme',look:'densitas rahang turun, lamina dur
 sy('s14','hpt',{dx:'Hiperparatiroidisme',look:'tulang granular, lamina dura hilang, korteks tipis',pm:P_HPT,info:'Judul "Hyperparathyroidism" juga ada di slide.'});
 sy('s02','hpp',{dx:'Hipofosfatasia (DD ricketsia)',look:'radiolusen generalized, korteks maksila dan mandibula tipis',pm:{concl:'Hypophosphatasia',cort:['thin','thin and porous']}});
 sy('s13','hpp',{dx:'Hipofosfatasia (DD ricketsia)',look:'radiolusen generalized, korteks tipis, pulpa gigi sulung besar',pm:{concl:'Hypophosphatasia',cort:['thin','thin and porous']}});
-sy('s03','sick',{dx:'Sickle cell anemia (hair-on-end)',look:'kalvaria tampak hair-on-end, korteks menipis',pm:{concl:'Sickle cell anemia'},info:'Di jawaban teman, kasus 8 dan 3 sama-sama sickle cell (film 8 adalah potongan dari film yang sama dengan 3).'});
+sy('s03','sick',{dx:'Sickle cell anemia (hair-on-end)',look:'kalvaria tampak hair-on-end, korteks menipis',pm:{concl:'Sickle cell anemia'},info:'Di sumbernya, kasus 8 dan 3 sama-sama sickle cell (film 8 adalah potongan dari film yang sama dengan 3).'});
 sy('s04','sick',{dx:'Sickle cell anemia (hair-on-end)',look:'garis-garis tegak seperti rambut di atas tulang frontal-parietal',pm:{concl:'Sickle cell anemia'}});
 sy('s20','sick',{dx:'Sickle cell anemia (hair-on-end)',look:'hair-on-end di seluruh vault pada anak (ditunjuk panah)',pm:{concl:'Sickle cell anemia'}});
 sy('s21','sick',{dx:'Sickle cell anemia (hair-on-end)',look:'diploe sangat lebar dengan spikula tegak lurus',pm:{concl:'Sickle cell anemia'}});
 sy('s05','acro',{dx:'Akromegali (DD gigantisme)',look:'mandibula maju (prognatik), ramus dan kondilus besar, gigi protrusi dan berdiastema',pm:{concl:'Acromegaly'},
  a:{loc:T('{Mandible}.','pada rahang mandibula'),sv:T('Enlarged mandible involving the {ramus} and {condyle}.','perluasan pada ramus dan kondil rahang mandibula'),eff:T('{Protruded} teeth, {prognathic} mandible and anterior {diastema}.','gigi protrusi; rahang mandibula prognatik; gigi anterior berdiastema')}});
-sy('s09','acro',{dx:'Akromegali',look:'molar RB (periapikal), jawaban teman: akromegali',pm:{concl:'Acromegaly'},info:'Di jawaban teman, kasus 9 ditulis bersama kasus 5 (akromegali) tanpa 7 clues sendiri. Baris selain diagnosis di sini bacaan sendiri.'});
-sy('s10','leuk',{dx:'Leukemia (punched-out lesion)',look:'bercak lusen kecil menyebar di kalvaria',pm:{concl:'Leukemia'},info:'Teman menulis proyeksi kasus 10 "apa ya" (tidak yakin).'});
+sy('s09','acro',{dx:'Akromegali',look:'molar RB (periapikal), akromegali',pm:{concl:'Acromegaly'},info:'Di sumbernya, kasus 9 ditulis bersama kasus 5 (akromegali) tanpa 7 clues sendiri. Baris selain diagnosis di sini bacaan sendiri.'});
+sy('s10','leuk',{dx:'Leukemia (punched-out lesion)',look:'bercak lusen kecil menyebar di kalvaria',pm:{concl:'Leukemia'},info:'Di sumbernya, proyeksi kasus 10 belum pasti ("apa ya").'});
 sy('s11','leuk',{dx:'Leukemia (punched-out lesion)',look:'bercak lusen bulat berbatas jelas di tengkorak (ditunjuk panah)',pm:{concl:'Leukemia'}});
 sy('s12','thal',{dx:'Thalassemia (DD sickle cell)',look:'korteks sangat tipis, rongga sumsum lebar, trabekula kasar',pm:{concl:'Thalassemia'}});
 sy('s22','osteo',{dx:'Osteoporosis (DD hiperparatiroid)',look:'gigi tampak jauh lebih radiopak dari tulang; korteks bawah tipis',pm:P_OST});
 sy('s25','osteo',{dx:'Osteoporosis (DD hiperparatiroid)',look:'densitas rahang turun, gigi tampak lebih radiopak dari tulang',pm:P_OST});
 sy('s07','osteo',{dx:'Osteoporosis (DD hiperparatiroid)',look:'densitas rahang turun, korteks mandibula tipis',pm:P_OST,file:'SISTEMIK 7 (= 26)',
- info:'Film ini sama dengan SISTEMIK 26. Di jawaban teman namanya kasus 26 (osteoporosis).'});
-sy('s24','osteo',{q:1,dx:'Osteoporosis? (teman ragu)',look:'osteoporosis? (teman sendiri tulis "gatau")',pm:P_OST,info:'Di jawaban teman, kasus 24 ada di daftar osteoporosis tapi ditulis "GATAU", tanpa 7 clues sendiri.'});
-sy('s23','hypo',{dx:'Hipoparatiroidisme (DD osteoporosis)',look:'densitas turun, resorpsi akar eksternal?',pm:{concl:'Hypoparathyroidism',trab:'granular (ground glass)',dens:'generalized decreased'},info:'Teman menambahkan "resorpsi akar eksterna?" untuk kasus ini (belum pasti).'});
+ info:'Film ini sama dengan SISTEMIK 26. Di sumbernya namanya kasus 26 (osteoporosis).'});
+sy('s24','osteo',{q:1,dx:'Osteoporosis? (belum pasti)',look:'osteoporosis? (belum pasti)',pm:P_OST,info:'Di sumbernya, kasus 24 ada di daftar osteoporosis tapi ditulis "GATAU", tanpa 7 clues sendiri.'});
+sy('s23','hypo',{dx:'Hipoparatiroidisme (DD osteoporosis)',look:'densitas turun, resorpsi akar eksternal?',pm:{concl:'Hypoparathyroidism',trab:'granular (ground glass)',dens:'generalized decreased'},info:'Di sumbernya ada tambahan "resorpsi akar eksterna?" untuk kasus ini (belum pasti).'});
 sy('s27','hypo',{dx:'Hipoparatiroidisme (DD osteoporosis)',look:'banyak gigi belum erupsi, densitas tulang turun',pm:{concl:'Hypoparathyroidism',trab:'granular (ground glass)',dens:'generalized decreased'}});
 ['s12','s14','s07'].forEach(k=>upd(k,{extra:''}));
-upd('s06',{conf:'n',info:'Kasus ini tidak ada di jawaban teman. Isi borang ini bacaan sendiri.'});
+upd('s22',{conf:'j',dx:'Thalassemia (beta thalassemia major)',look:'rahang atas ompong dan melebar, korteks bawah mandibula sangat tipis, trabekula jarang dan kasar, lamina dura tidak tampak',
+ info:'Sebelumnya dibaca osteoporosis, tapi foto ini sama dengan Figure 1 di jurnal Dent Update 2022 (Radia dkk., "Manifestations of Beta Thalassaemia in the Dental Setting"), pasien beta thalassemia major usia 55 tahun. Diagnosis diganti thalassemia; baris lain mengikuti deskripsi Figure 1 di jurnal. DD dan rujukan bacaan sendiri.',
+ pm:{concl:'Thalassemia',trab:'coarse with large marrow spaces',dens:'generalized decreased',cort:['thin','thin and porous']},
+ a:{trab:['{Sparse}, {coarse} trabeculae.','Jurnal: sparse, coarse trabeculae.'],
+  dens:['Generalized {osteopenia} ({decreased} density) of the visible facial bones.','Jurnal: generalized osteopenic appearance of all imaged facial bones.'],
+  cort:['Cortices {thinned}, most evident along the {inferior} border of the mandible; the inferior alveolar canal is hard to trace.','Jurnal: korteks menipis sehingga kanalis mandibularis sulit diikuti; korteks inferior mandibula sangat tipis.'],
+  oth1:['Maxilla {edentulous} and {enlarged}; the {maxillary sinus} floor cannot be seen and the sinus air space looks {opaque}.','Jurnal: maksila ompong membesar; dasar sinus maksilaris tidak terlihat dan ruang udaranya opak (jaringan hematopoietik).'],
+  sv:['{Generalized} {osteopenia} with thin cortices and sparse coarse trabeculae (marrow hyperplasia).','Rangkuman: hiperplasia sumsum tulang di seluruh tulang wajah.'],
+  lam:['{Lost}: lamina dura around the remaining teeth is not identifiable.','Jurnal: lamina dura di sekitar gigi yang tersisa tidak tampak.'],
+  loc:['{Generalized}: all the imaged facial bones, maxilla and mandible.','Jurnal: osteopenia di seluruh tulang wajah yang tampak.'],
+  size:['{Whole} jaw bones, with {enlargement} of the edentulous maxilla.','Jurnal: maksila ompong membesar.'],
+  rad:['{Radiolucent}.','Osteopenia = rahang tampak lebih radiolusen.'],
+  int:['{Radiolucent} with sparse, coarse trabeculae.','Struktur dalam: radiolusen, trabekula jarang dan kasar.'],
+  eff:['{Thinned} cortices, {lost} lamina dura, an {obscured} inferior alveolar canal and sinus floor, and {opacification} of the maxillary sinuses.','Jurnal: korteks menipis, lamina dura hilang, kanalis dan dasar sinus tidak tampak, sinus tampak opak.'],
+  inf:['Inferior mandibular cortex markedly {thin}.','Jurnal: korteks inferior mandibula sangat tipis.'],
+  concl:['{Thalassemia} (beta thalassemia major): marrow hyperplasia causing osteopenia, thin cortices, sparse coarse trabeculae and loss of lamina dura.','Jurnal: Figure 1 adalah panoramik pasien beta thalassemia major.'],
+  dd:['{Osteoporosis} (a complication of thalassemia); {sickle cell} anemia.','DD bacaan sendiri; awalnya dibaca osteoporosis.'],
+  ref:['Refer to {hematologist}; {blood count} and Hb analysis; {CT} or MRI if the sinus opacity needs clarifying.','Rujukan bacaan sendiri; jurnal: pasien dirujuk tim hematologi, sinus dinilai dengan CT.']}});
+upd('s06',{conf:'n',info:'Kasus ini belum ada jawaban tertulis di sumbernya. Isi borang ini bacaan sendiri.'});
 
 KASUS.sort((a,b)=>a.id.localeCompare(b.id));
 return{KASUS,KCONF,KWARN}})();
@@ -1934,7 +1952,7 @@ return{KASUS,KCONF,KWARN}})();
 /* ---------- Kumpulan Kasus: daftar, borang terisi, contoh di level ---------- */
 let KF='semua',KLAST=null;
 const KTABS=[['semua','Semua'],['cleft','👄 Celah'],['fraktur','🦴 Fraktur'],['sistemik','🩸 Sistemik']];
-const kBadge=c=>el('span',{className:'kconf '+KCONF[c.conf][1],textContent:KCONF[c.conf][0]});
+const kBadge=c=>KCONF[c.conf][0]?el('span',{className:'kconf '+KCONF[c.conf][1],textContent:KCONF[c.conf][0]}):null;
 const kIn=f=>KASUS.filter(c=>f==='semua'||c.tag===f);
 const kBackList=Object.assign(()=>kasusHub(),{label:'← Kasus'});
 function kasusHub(tag){if(tag){KF=tag;KLAST=null}SAVE.tab='kasus';save();home();const n=KLAST&&document.getElementById('card-'+KLAST);if(n)n.scrollIntoView({block:'center'})}
@@ -1942,7 +1960,7 @@ function kasusBody(){
  return el('div',{},
   el('div',{className:'card'},el('b',{textContent:'🗂️ Kumpulan Kasus'}),
    el('p',{textContent:'Foto kasus yang borangnya sudah diisi. Enaknya: coba isi sendiri dulu (Terpandu / Ujian), baru buka Borang terisi.'}),
-   el('p',{className:'dim',textContent:KWARN+' Label "Teman ragu" = teman lu sendiri belum yakin. Celah dan fraktur pakai Borang B (judul formnya occlusal/bitewing, padahal fotonya banyak yang panoramik dll.).'})),
+   el('p',{className:'dim',textContent:KWARN+' Label "Belum pasti" = bacaannya masih belum yakin. Celah dan fraktur pakai Borang B (judul formnya occlusal/bitewing, padahal fotonya banyak yang panoramik dll.).'})),
   el('div',{className:'chips'},...KTABS.map(([id,label])=>btn(`${label} (${kIn(id).length})`,()=>kasusHub(id),KF===id?'sel':''))),
   ...kIn(KF).map(c=>{const b=bestOf(c);return el('div',{className:'card case',id:'card-'+c.id},
    el('img',{loading:'lazy',src:IMG[c.img[0][0]],alt:''}),
@@ -1960,7 +1978,7 @@ function borangFilled(c,back){
  const list=kIn(KF).includes(c)?kIn(KF):KASUS,i=list.indexOf(c);
  const nav=back===kBackList?el('div',{className:'row left toolbar'},i>0?btn('← '+list[i-1].file,()=>borangFilled(list[i-1])):null,i<list.length-1?btn(list[i+1].file+' →',()=>borangFilled(list[i+1])):null):null;
  bScreen(back,'📄 '+c.t,
-  el('div',{className:'card mini'},kBadge(c),el('p',{},el('b',{textContent:(c.conf==='n'?'Bacaan sendiri: ':'Jawaban teman: ')+c.dx})),
+  el('div',{className:'card mini'},kBadge(c),el('p',{},el('b',{textContent:(c.conf==='n'?'Bacaan sendiri: ':c.conf==='j'?'Dari jurnal: ':c.conf==='q'?'Dugaan: ':'Jawaban: ')+c.dx})),
    el('p',{textContent:'Yang perlu dilihat: '+c.look+'.'}),el('p',{className:'dim',textContent:c.note+(c.info?' '+c.info:'')})),
   el('div',{className:'row left toolbar'},c.m.region?ringB:null,whyB,
    btn('🖨️ Cetak borang terisi',()=>borangPrint(c,Object.fromEntries(rows.map(([k])=>[k,plain(c.a[k][0])])),null,KWARN)),
@@ -1971,7 +1989,7 @@ function borangFilled(c,back){
 /* foto kasus yang ditempel di bawah animasi level. */
 const REFS={c1:['c13','c06'],c4:['c06','c09','c08','c13'],c5:['c13','c03','c07'],c7:['c12','c16'],
  t3:['f13'],t4:['f02','f01'],t6:['f03','f12','f06','f14','f11'],t7:['f14','f13','f09'],t8:['f09'],t10:['f09'],
- h1:['s07','s25'],h2:['s22','s25','s07'],h3:['s14','s01','s23','s27'],h4:['s05','s02','s13'],h6:['s04','s20','s21','s11','s12'],h7:['s14','s22','s12','s07']};
+ h1:['s07','s25'],h2:['s25','s07'],h3:['s14','s01','s23','s27'],h4:['s05','s02','s13'],h6:['s04','s20','s21','s11','s12','s22'],h7:['s14','s22','s12','s07']};
 function refStrip(l){
  const list=(REFS[l.id]||[]).map(k=>KASUS.find(c=>c.id==='K'+k.toUpperCase())).filter(Boolean);
  if(!list.length)return null;
@@ -1979,7 +1997,7 @@ function refStrip(l){
   el('p',{className:'dim',textContent:KWARN}),
   el('div',{className:'refgrid'},...list.map(c=>{const V=viewer(c);let on=false;
    return el('div',{className:'ref'},V.el,el('p',{},el('b',{textContent:c.file+' '}),kBadge(c)),
-    el('p',{textContent:(c.conf==='q'?'Teman ragu, cek: ':'Cari: ')+c.look+'.'}),
+    el('p',{textContent:(c.conf==='q'?'Belum pasti, cek: ':'Cari: ')+c.look+'.'}),
     el('div',{className:'row left'},c.m.region?btn('⭕ Tunjuk',()=>{on=!on;V.show(on?'region':'')}):null,
      btn('📄 Borang',()=>borangFilled(c,Object.assign(()=>lesson(l,0,true),{label:'← Level'})))))})))}
 
