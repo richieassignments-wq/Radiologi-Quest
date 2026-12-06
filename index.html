@@ -1960,7 +1960,7 @@ function kasusBody(){
  return el('div',{},
   el('div',{className:'card'},el('b',{textContent:'🗂️ Kumpulan Kasus'}),
    el('p',{textContent:'Foto kasus yang borangnya sudah diisi. Enaknya: coba isi sendiri dulu (Terpandu / Ujian), baru buka Borang terisi.'}),
-   el('p',{className:'dim',textContent:KWARN+' Label "Belum pasti" = bacaannya masih belum yakin. Celah dan fraktur pakai Borang B (judul formnya occlusal/bitewing, padahal fotonya banyak yang panoramik dll.).'})),
+   el('p',{className:'dim',textContent:KWARN+' Label "Belum pasti" = bacaannya masih belum yakin.'})),
   el('div',{className:'chips'},...KTABS.map(([id,label])=>btn(`${label} (${kIn(id).length})`,()=>kasusHub(id),KF===id?'sel':''))),
   ...kIn(KF).map(c=>{const b=bestOf(c);return el('div',{className:'card case',id:'card-'+c.id},
    el('img',{loading:'lazy',src:IMG[c.img[0][0]],alt:''}),
