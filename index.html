@@ -2019,15 +2019,14 @@ function borangFilled(c,back){
  const V=viewer(c),P=paper(c,false),rows=rowsOf(c.f),whys=[];
  rows.forEach(([key])=>{const[text,why]=c.a[key],w=el('small',{className:'why2',textContent:why,hidden:false});whys.push(w);
   P.cells[key].append(el('div',{innerHTML:rich(text)}),w,...(c.m[key]?[btn('👁 Tunjuk di foto',()=>{ringOn=true;V.show(key);ringB.textContent='⭕ Sembunyikan tanda'},'tip')]:[]))});
- let ringOn=!!c.m.region,whyOn=true;
+ let ringOn=!!c.m.region;
  const ringB=btn('⭕ Sembunyikan tanda',()=>{ringOn=!ringOn;V.show(ringOn?'region':'');ringB.textContent=ringOn?'⭕ Sembunyikan tanda':'⭕ Tampilkan tanda'});
- const whyB=btn('🇮🇩 Sembunyikan jawaban Indonesia',()=>{whyOn=!whyOn;whys.forEach(w=>w.hidden=!whyOn);whyB.textContent=whyOn?'🇮🇩 Sembunyikan jawaban Indonesia':'🇮🇩 Tampilkan jawaban Indonesia'});
- const list=kIn(KF).includes(c)?kIn(KF):KASUS,i=list.indexOf(c);
+  const list=kIn(KF).includes(c)?kIn(KF):KASUS,i=list.indexOf(c);
  const nav=back===kBackList?el('div',{className:'row left toolbar'},i>0?btn('← '+list[i-1].file,()=>borangFilled(list[i-1])):null,i<list.length-1?btn(list[i+1].file+' →',()=>borangFilled(list[i+1])):null):null;
  bScreen(back,'📄 '+c.t,
   el('div',{className:'card mini'},kBadge(c),el('p',{},el('b',{textContent:(c.conf==='n'?'Bacaan sendiri: ':c.conf==='j'?'Dari jurnal: ':c.conf==='q'?'Dugaan: ':'Jawaban: ')+c.dx})),
    el('p',{textContent:'Yang perlu dilihat: '+c.look+'.'}),el('p',{className:'dim',textContent:c.note+(c.info?' '+c.info:'')})),
-  el('div',{className:'row left toolbar'},c.m.region?ringB:null,whyB,
+  el('div',{className:'row left toolbar'},c.m.region?ringB:null,
    btn('🖨️ Cetak borang terisi',()=>borangPrint(c,Object.fromEntries(rows.map(([k])=>[k,plain(c.a[k][0])+(c.a[k][1]?'\n'+c.a[k][1]:'')])),null,KWARN)),
    btn('🧩 Terpandu',()=>borangGuided(c)),btn('📝 Ujian',()=>borangExam(c))),
   el('div',{className:'borang'},el('div',{className:'side'},V.el),P.el),nav);
