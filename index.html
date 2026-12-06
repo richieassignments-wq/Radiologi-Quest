@@ -1946,6 +1946,46 @@ upd('s22',{conf:'j',dx:'Thalassemia (beta thalassemia major)',look:'rahang atas 
   ref:['Refer to {hematologist}; {blood count} and Hb analysis; {CT} or MRI if the sinus opacity needs clarifying.','Rujukan bacaan sendiri; jurnal: pasien dirujuk tim hematologi, sinus dinilai dengan CT.']}});
 upd('s06',{conf:'n',info:'Kasus ini belum ada jawaban tertulis di sumbernya. Isi borang ini bacaan sendiri.'});
 
+/* ---------- kasus yang tadinya digabung dengan film kembarnya ---------- */
+function twin(from,key,file,info,extra){
+ const s=KASUS.find(x=>x.key===from);if(!s)throw new Error('twin '+from);
+ const c=JSON.parse(JSON.stringify(s));
+ const crop=['c04','s08'].includes(key);
+ if(RINGS[from]&&!crop){RINGS[key]=RINGS[from];if(MORE[from])MORE[key]=MORE[from]}
+ c.key=key;c.file=file;c.info=info;c.extra=extra||'';
+ kasus(c)}
+twin('c02','c04','CLEFT 4','Film ini sama dengan CLEFT 2 (di sini identitas pasien sudah ditutup). Di sumbernya hanya ada 7 clues tanpa radiodiagnosis; sisi kiri disimpulkan dari regio 2.',STDK);
+twin('f13','f15','FRAKTUR 15','Film ini sama persis dengan FRAKTUR 13. Di sumbernya kasus ini ditulis "CASE 15 - 13".',STDK);
+twin('s03','s08','SISTEMIK 8','Film ini potongan dari film SISTEMIK 3. Di sumbernya kasus 8 dan 3 sama-sama sickle cell.','');
+twin('s07','s26','SISTEMIK 26','Film ini sama dengan SISTEMIK 7 (resolusi lebih besar). Di sumbernya kasus ini ditulis sebagai kasus 26, osteoporosis.','');
+upd('c02',{file:'CLEFT 2',info:'Film ini sama dengan CLEFT 4 (di sini identitas pasien dipotong). Jawabannya mengikuti kasus 4 di sumbernya, sisi kiri disimpulkan dari regio 2.'});
+upd('s07',{file:'SISTEMIK 7',info:'Film ini sama dengan SISTEMIK 26. Di sumbernya filmnya ditulis sebagai kasus 26 (osteoporosis).'});
+
+/* ---------- midline cleft (oklusal) ---------- */
+const MPROJ='{Maxillary anterior occlusal} radiograph.';
+const MREF=T('Further imaging with {CBCT}; refer to an {oral surgeon} (Sp.BM) for cleft management and an {orthodontist} (Sp.Ort) for the spacing and occlusion.','pemeriksaan lanjut dengan CBCT; rujuk ke Sp.BM untuk penatalaksanaan cleft dan Sp.Ort untuk perbaikan oklusi');
+const MDD=T('Prominent {incisive canal} or {nasopalatine duct} cyst; a midline {mesiodens} or supernumerary tooth; normal {midpalatal} suture.','kista kanalis insisivus / duktus nasopalatina; mesiodens; sutura midpalatal normal');
+function midline(key,file,look,r){
+ kasus({key,f:'B',tag:'cleft',file,proj:'Oklusal',conf:'q',extra:'Foto oklusal; tidak ada penanda R/L.',
+  info:'Di sumbernya hanya tertulis "Midline cleft" dan "proyeksi oklusal", tanpa 7 clues. Baris lain bacaan sendiri.',
+  dx:'Midline cleft (celah di garis tengah rahang atas)',look,
+  p:{proj:'maxillary anterior occlusal',rad:'radiolucent',shape:'elongated band',border:'well-defined',int:'homogeneous',rdx:'Midline cleft'},
+  o:{proj:KPROJ.slice(0,4),rdx:['Midline cleft','Unilateral alveolar cleft','Bilateral alveolar cleft','Radicular cyst']},
+  a:kFill('B',{proj:T(MPROJ,'proyeksi oklusal'),region:T('{Anterior maxilla}, in the {midline} between the central incisors (11 and 21).','garis tengah rahang atas, di antara dua insisif sentral'),
+   rad:T('{Radiolucent}.','radiolusen'),loc:T(r.loc,r.locI),shape:T(r.shape,r.shapeI),border:T('{Well-defined}.','well defined'),int:T('{Radiolucent}.','radiolusen'),
+   eff:T(r.eff,r.effI),rdx:T('{Midline} cleft of the anterior {maxilla} (alveolar and palatal).','midline cleft'),dd:MDD,ref:MREF})})}
+midline('c18','MIDLINE CLEFT RA','pita gelap lebar di garis tengah, dua insisif sentral terpisah jauh',{
+ loc:'In the {midline}, between the central incisors, running from the incisal level {posteriorly} toward the palate.',locI:'di garis tengah antara kedua insisif sentral, dari tepi insisal ke arah posterior (palatum)',
+ shape:'{Vertical} (anteroposterior) band with nearly parallel sides, about one central incisor wide.',shapeI:'pita vertikal dengan sisi hampir sejajar, selebar kurang lebih satu insisif sentral',
+ eff:'Wide {diastema}: the central incisors are {separated}; the lateral incisors are {tilted} / rotated.',effI:'diastema lebar; insisif sentral terpisah; insisif lateral miring/rotasi'});
+midline('c19','MIDLINE CLEFT RB','pita gelap di garis tengah, lebar di insisif lalu menyempit ke arah palatum',{
+ loc:'In the {midline}, starting between the central incisors and continuing {posteriorly} along the {palate} (midpalatal suture line).',locI:'di garis tengah mulai dari antara insisif sentral dan memanjang ke posterior sepanjang palatum',
+ shape:'Long narrow {vertical} band, widest at the incisors and {tapering} posteriorly.',shapeI:'pita vertikal panjang, paling lebar di insisif lalu menyempit ke posterior',
+ eff:'Central incisors {separated} by the band; adjacent incisors {tilted} away from the midline.',effI:'insisif sentral terpisah oleh pita; insisif di sebelahnya miring menjauhi garis tengah'});
+
+upd('s03',{a:{sv:'{Thickened} diploic space with a {hair-on-end} pattern of the calvaria.'}});
+upd('s08',{a:{sv:'{Thickened} diploic space with a {hair-on-end} pattern of the calvaria.',oth1:'The black dot is an {artifact}; this film is a crop of the SISTEMIK 3 film.'}});
+['c02','c04'].forEach(k=>upd(k,{a:{dd:T('Residual {post-surgical} bone defect after alveolar {bone graft}; {nasopalatine} duct or radicular {cyst} in the incisor region.','defek pasca operasi (bone graft); kista duktus nasopalatina atau radikular')}}));
 KASUS.sort((a,b)=>a.id.localeCompare(b.id));
 return{KASUS,KCONF,KWARN}})();
 
