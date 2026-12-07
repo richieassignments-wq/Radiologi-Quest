@@ -1916,10 +1916,10 @@ sy('s20','sick',{dx:'Sickle cell anemia (hair-on-end)',look:'hair-on-end di selu
 sy('s21','sick',{dx:'Sickle cell anemia (hair-on-end)',look:'diploe sangat lebar dengan spikula tegak lurus',pm:{concl:'Sickle cell anemia'}});
 sy('s05','acro',{dx:'Akromegali (DD gigantisme)',look:'mandibula maju (prognatik), ramus dan kondilus besar, gigi protrusi dan berdiastema',pm:{concl:'Acromegaly'},
  a:{loc:T('{Mandible}.','pada rahang mandibula'),sv:T('Enlarged mandible involving the {ramus} and {condyle}.','perluasan pada ramus dan kondil rahang mandibula'),eff:T('{Protruded} teeth, {prognathic} mandible and anterior {diastema}.','gigi protrusi; rahang mandibula prognatik; gigi anterior berdiastema')}});
-upd('s09',{conf:'q',dx:'Thalassemia (DD sickle cell anemia)',look:'trabekula kasar dengan rongga sumsum besar di sekitar akar molar (periapikal)',pm:{concl:'Thalassemia'},
- info:'Sebelumnya dibaca akromegali karena nomornya ditulis dekat kasus 5 di sumbernya. Trabekula kasar dengan rongga sumsum besar lebih cocok untuk thalassemia (DD sickle cell anemia), jadi diganti. Sumber belum punya 7 clues untuk kasus ini; baris lain bacaan sendiri.',
+upd('s09',{conf:'f',dx:'Thalassemia (DD sickle cell anemia)',look:'trabekula kasar dengan rongga sumsum besar di sekitar akar molar (periapikal)',pm:{concl:'Thalassemia'},info:'',
  a:{concl:T('{Thalassemia}.','thalassemia'),dd:T('{Sickle cell anemia}; normal variation of the trabecular pattern.','sickle cell anemia; variasi normal pola trabekula'),
   ref:T('Refer to {hematologist}; complete {blood count} and Hb electrophoresis.','rujuk ke dokter hematologi; hitung darah lengkap dan elektroforesis Hb')}});
+KASUS.find(c=>c.key==='s09').note='';
 sy('s10','leuk',{dx:'Leukemia (punched-out lesion)',look:'bercak lusen kecil menyebar di kalvaria',pm:{concl:'Leukemia'},info:'Di sumbernya, proyeksi kasus 10 belum pasti ("apa ya").'});
 sy('s11','leuk',{dx:'Leukemia (punched-out lesion)',look:'bercak lusen bulat berbatas jelas di tengkorak (ditunjuk panah)',pm:{concl:'Leukemia'}});
 sy('s12','thal',{dx:'Thalassemia (DD sickle cell)',look:'korteks sangat tipis, rongga sumsum lebar, trabekula kasar',pm:{concl:'Thalassemia'}});
